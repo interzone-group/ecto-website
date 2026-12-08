@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="work.css">
   <link rel="stylesheet" href="app-badge.css">
+  <link rel="stylesheet" href="expand.css">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -157,14 +158,19 @@
         <span class="badge">01</span>
         <span class="badge-line" aria-hidden="true"></span>
         <h2 id="explain-title">You direct. Every agent stays in&nbsp;view.</h2>
-        <p class="explain-lede">Claude Code, Codex, opencode and pi each keep their own pane, shell and scrollback.</p>
-        <p>Ecto puts them side by side in one native window and shows what each one is doing. When one is waiting for you, you see it, pick it and answer it. The agents keep their own work; you decide who to answer next.</p>
+        <p class="explain-lede">Ecto is a native macOS terminal workspace for people who run several coding agents at once.</p>
+        <p>Claude Code, Codex, opencode and pi each get their own pane, shell and scrollback, side by side in one window. Every pane shows whether its agent is working, waiting for you, needs attention or has finished. You answer the one that needs you, then open its files, local pages and screenshots beside it.</p>
         <ul class="legend" aria-label="Pane states Ecto shows">
           <li data-state="working"><svg aria-hidden="true"><use href="#state-ring"/></svg>Working</li>
           <li data-state="waiting"><svg aria-hidden="true"><use href="#state-diamond"/></svg>Waiting for input</li>
           <li data-state="attention"><svg aria-hidden="true"><use href="#state-dot"/></svg>Needs attention</li>
           <li data-state="finished"><svg aria-hidden="true"><use href="#state-check"/></svg>Finished</li>
         </ul>
+        <ol class="x-paths" aria-label="On this page">
+          <li><a href="#states"><span class="x-paths-no">02</span><span class="x-paths-name">Know who needs you</span><span class="x-paths-sub">Follow independent work</span></a></li>
+          <li><a href="#tools"><span class="x-paths-no">03</span><span class="x-paths-name">Follow the work</span><span class="x-paths-sub">Editor, browser, media</span></a></li>
+          <li><a href="#work"><span class="x-paths-no">04</span><span class="x-paths-name">One task</span><span class="x-paths-sub">From agent to shell</span></a></li>
+        </ol>
         <p class="explain-note">Ecto reads each pane’s state from its agent and shell. Panes and agents are also reachable from the bundled <code>ecto</code> command line.</p>
         <aside class="app-badge" aria-label="Ecto 0.1.0">
           <span class="ab-tile"><img src="assets/ecto-icon-256.png" alt="Ecto app icon: a mint terminal face on a black tile" width="84" height="132"></span>
@@ -183,6 +189,245 @@
       </footer>
     </section>
 
+    <!-- Visual expansion 02: the dark product passage. Pane headers enlarged from Ecto's default dark theme
+         (crates/ecto_theme, default_bg 101014, focus_ring 7aa2f7). Styles: expand.css. Behaviour: expand.js. -->
+    <section class="xs" id="states" aria-labelledby="states-title">
+      <div class="xs-spine" aria-hidden="true">
+        <div class="xs-spine-start">States</div>
+        <div>Four agents</div>
+        <div class="xs-spine-end">Dark theme</div>
+      </div>
+
+      <div class="xs-field">
+        <header class="x-head">
+          <span class="x-badge">02</span>
+          <span class="x-badge-line" aria-hidden="true"></span>
+          <h2 id="states-title">Know who needs you.</h2>
+          <p class="x-lede">Each agent runs on its own. Ecto marks every pane header with its agent’s state, so you can see who is busy and who is waiting before you switch.</p>
+        </header>
+
+        <div class="xs-frame">
+          <div class="xs-bracket xs-bracket-top" aria-hidden="true">
+            <div class="xs-bracket-labels">
+              <span class="xs-tag"><i></i>Busy<i></i></span>
+              <span class="xs-tag"><i></i>Needs you<i></i></span>
+            </div>
+          </div>
+          <div class="xs-bracket xs-bracket-bottom" aria-hidden="true"></div>
+
+          <div class="xs-stage">
+            <figure class="xs-product">
+              <!-- One tab, four panes. The header is Ecto's: state mark, name, folder. The page labels sit outside the window. -->
+              <div class="xs-win" id="xs-win" data-focus="claude" aria-hidden="true">
+                <div class="xs-tabs"><span class="xs-tab is-active">tidepool <em>4</em></span><span class="xs-tab">notes</span></div>
+                <div class="xs-grid">
+                  <section class="xs-pane is-focus" data-pane="claude">
+                    <header class="xs-head"><span class="xs-mark" data-state="working"><svg><use href="#state-ring"/></svg></span><span class="xs-name">claude</span><span class="xs-dir">~/tidepool</span></header>
+                    <div class="xs-tail">
+                      <div class="xs-l"><span class="xk-a">●</span> Read <span class="xk-d">src/webhooks/send.ts</span></div>
+                      <div class="xs-l"><span class="xk-a">●</span> Update(<span class="xk-d">src/webhooks/send.ts</span>)</div>
+                      <div class="xs-l xk-d">  ⎿  Added 18 lines, removed 3</div>
+                      <div class="xs-l"><span class="xk-a">✻</span> Running tests… <span class="xk-d">(14s)</span></div>
+                    </div>
+                  </section>
+                  <section class="xs-pane" data-pane="codex">
+                    <header class="xs-head"><span class="xs-mark" data-state="waiting"><svg><use href="#state-diamond"/></svg></span><span class="xs-name">codex</span><span class="xs-dir">~/tidepool</span></header>
+                    <div class="xs-tail">
+                      <div class="xs-l"><span class="xk-d">•</span> Created <span class="xk-d">migrations/0042_invoice_due.sql</span></div>
+                      <div class="xs-l"><span class="xk-w">Run it against the local database?</span></div>
+                      <div class="xs-l"><span class="xk-p">›</span> 1. Yes, run it once</div>
+                      <div class="xs-l xk-d">  2. No, keep the file only</div>
+                    </div>
+                  </section>
+                  <section class="xs-pane" data-pane="opencode">
+                    <header class="xs-head"><span class="xs-mark" data-state="finished"><svg><use href="#state-check"/></svg></span><span class="xs-name">opencode</span><span class="xs-dir">~/tidepool</span></header>
+                    <div class="xs-tail xs-tail-tip">
+                      <div class="xs-l"><span class="xk-ok">✓</span> Wrote <span class="xk-d">docs/api/refunds.md</span></div>
+                      <div class="xs-l"><span class="xk-ok">✓</span> Checked 6 request examples</div>
+                      <div class="xs-l xk-d">  Done in 2m 41s</div>
+                    </div>
+                    <span class="xs-tip">Finished · not yet viewed</span>
+                  </section>
+                  <section class="xs-pane" data-pane="pi">
+                    <header class="xs-head"><span class="xs-mark" data-state="attention"><svg><use href="#state-dot"/></svg></span><span class="xs-name">pi</span><span class="xs-dir">~/tidepool</span></header>
+                    <div class="xs-tail">
+                      <div class="xs-l"><span class="xk-a">●</span> bun test <span class="xk-d">src/billing</span></div>
+                      <div class="xs-l"><span class="xk-e">✗</span> 3 failing in <span class="xk-d">period.test.ts</span></div>
+                      <div class="xs-l xk-d">  Keep the v3 shim or rewrite the helpers?</div>
+                      <div class="xs-l"><span class="xk-p">&gt;</span> <span class="xs-caret"></span></div>
+                    </div>
+                  </section>
+                </div>
+              </div>
+              <figcaption class="xs-cap">Pane headers, enlarged, in Ecto’s dark theme. The tooltip on opencode is the one Ecto shows on hover.</figcaption>
+            </figure>
+
+            <aside class="xs-side">
+              <ul class="xs-rail" aria-label="The four states">
+                <li data-state="working"><svg aria-hidden="true"><use href="#state-ring"/></svg><span class="xs-rail-name">Working</span><span class="xs-rail-sub">The agent or shell reports it is running.</span></li>
+                <li data-state="waiting"><svg aria-hidden="true"><use href="#state-diamond"/></svg><span class="xs-rail-name">Waiting for input</span><span class="xs-rail-sub">It asked you something and stopped.</span></li>
+                <li data-state="attention"><svg aria-hidden="true"><use href="#state-dot"/></svg><span class="xs-rail-name">Needs attention</span><span class="xs-rail-sub">A bell rang in a pane you weren’t watching.</span></li>
+                <li data-state="finished"><svg aria-hidden="true"><use href="#state-check"/></svg><span class="xs-rail-name">Finished</span><span class="xs-rail-sub">Its turn is over. Unviewed finishes stay marked.</span></li>
+              </ul>
+
+              <div class="xs-next">
+                <p class="xs-next-kicker">Command palette</p>
+                <button type="button" class="xs-next-btn" id="xs-next" aria-controls="xs-win"><span>Go to next pane that needs you</span><i aria-hidden="true"></i></button>
+                <p class="xs-next-out" id="xs-next-out" aria-live="polite">Focus in Ecto: <b>claude</b>, working</p>
+                <p class="xs-next-note">Shown here as a button. In Ecto it is a palette command you can bind to a key: waiting first, then attention, then finished.</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <ol class="xs-points">
+          <li><span class="x-no">01</span><h3>Own shell, own scrollback</h3><p>Every pane is a separate shell with its own scrollback, 10 MB by default, restored with the window after a relaunch. What you type in one pane never reaches another.</p></li>
+          <li><span class="x-no">02</span><h3>State where you look</h3><p>The mark sits on the pane header and the sidebar row, and a tab you’re not on shows when one of its panes needs you. Hover a mark to see who reported it and when.</p></li>
+          <li><span class="x-no">03</span><h3>Choose who to answer</h3><p>Jump straight to the next pane that needs you, or filter the sidebar to the tabs that do. Working agents carry on while you answer.</p></li>
+        </ol>
+
+        <footer class="xs-foot" aria-hidden="true">
+          <span class="rule"></span>
+          <svg class="foot-mark"><use href="#ecto-face"/></svg>
+          <span class="rule"></span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- Visual expansion 03: the tools beside the terminals. Close-ups in Ecto's dark theme on the page field. -->
+    <section class="xt" id="tools" aria-labelledby="tools-title">
+      <div class="xt-spine" aria-hidden="true">
+        <div class="xt-spine-start">Tools</div>
+        <div>One window</div>
+        <div class="xt-spine-end">Close-ups</div>
+      </div>
+
+      <div class="xt-field">
+        <header class="x-head">
+          <span class="x-badge">03</span>
+          <span class="x-badge-line" aria-hidden="true"></span>
+          <h2 id="tools-title">Follow the work without leaving the&nbsp;window.</h2>
+          <p class="x-lede">What an agent changes, serves or captures opens beside its terminal, in the same tab. Check it, then go back to the agent.</p>
+        </header>
+
+        <!-- Page diagram, not product chrome: where each tool lives in one Ecto window. -->
+        <figure class="xt-map">
+          <div class="xt-map-win" aria-hidden="true">
+            <div class="xt-map-side"><span>Sidebar</span><small>Tabs · Files</small></div>
+            <div class="xt-map-split">
+              <div class="xt-map-col">
+                <div class="xt-map-cell"><span>claude</span><small>terminal</small></div>
+                <div class="xt-map-cell"><span>opencode</span><small>terminal</small></div>
+              </div>
+              <div class="xt-map-col">
+                <div class="xt-map-cell is-tool"><b>1</b><span>Editor</span><small>pane, split beside the terminal</small></div>
+                <div class="xt-map-cell is-tool"><b>2</b><span>Browser</span><small>pane, macOS only</small></div>
+              </div>
+            </div>
+            <div class="xt-map-media is-tool"><b>3</b><span>Media</span><small>panel, right edge</small></div>
+          </div>
+          <figcaption class="xt-map-cap">One tab of one window. The editor and browser are panes in the split; the media panel docks on the window’s right edge.</figcaption>
+        </figure>
+
+        <div class="xt-rows">
+          <!-- 1. Editor: a large close-up -->
+          <article class="xt-row xt-row-wide" aria-labelledby="xt-editor-title">
+            <div class="xt-text">
+              <span class="x-no">1</span>
+              <h3 id="xt-editor-title">Open a changed file from the&nbsp;output</h3>
+              <p>Cmd-click a path in an agent’s output. A text file opens in an editor pane split beside that terminal, with the caret at the line and column the agent printed.</p>
+              <p class="xt-small">Syntax highlighting, find and replace, and Cmd+S to save are there for a quick fix.</p>
+            </div>
+            <figure class="xt-shot xt-editor" aria-hidden="true">
+              <div class="xd-pane xd-term">
+                <header class="xd-head"><span class="xs-mark" data-state="working"><svg><use href="#state-ring"/></svg></span><span class="xd-name">claude</span><span class="xd-dir">~/tidepool</span></header>
+                <div class="xd-body">
+                  <div class="xd-l"><span class="xk-p">&gt;</span> Add retry with backoff to the webhook sender</div>
+                  <div class="xd-l"><span class="xk-a">●</span> Read <span class="xk-d">src/webhooks/send.ts</span></div>
+                  <div class="xd-l xk-d">  ⎿  Read 212 lines</div>
+                  <div class="xd-l"><span class="xk-a">●</span> Update(<span class="xk-d">src/webhooks/send.ts</span>)</div>
+                  <div class="xd-l xk-d">  ⎿  Added 18 lines, removed 3</div>
+                  <div class="xd-l"><span class="xk-a">●</span> Edited <u class="xd-link">src/webhooks/send.ts:42:5</u><span class="xd-cmd">⌘</span></div>
+                </div>
+              </div>
+              <div class="xd-pane xd-ed is-focus">
+                <header class="xd-head"><span class="xd-name">send.ts</span><span class="xd-dir">~/tidepool/src/webhooks</span></header>
+                <div class="xd-code">
+                  <div class="xd-e"><span class="xd-ln">38</span><span class="xk-kw">export async function</span> <span class="xk-fn">sendWebhook</span>(event: <span class="xk-ty">WebhookEvent</span>) {</div>
+                  <div class="xd-e"><span class="xd-ln">39</span>  <span class="xk-kw">for</span> (<span class="xk-kw">let</span> attempt = <span class="xk-num">0</span>; attempt &lt; MAX_ATTEMPTS; attempt++) {</div>
+                  <div class="xd-e"><span class="xd-ln">40</span>    <span class="xk-kw">const</span> res = <span class="xk-kw">await</span> <span class="xk-fn">post</span>(event.url, event.body);</div>
+                  <div class="xd-e"><span class="xd-ln">41</span>    <span class="xk-kw">if</span> (res.ok) <span class="xk-kw">return</span> res;</div>
+                  <div class="xd-e is-caret"><span class="xd-ln">42</span>    <span class="xd-caret"></span><span class="xk-kw">await</span> <span class="xk-fn">sleep</span>(<span class="xk-fn">backoff</span>(attempt));</div>
+                  <div class="xd-e"><span class="xd-ln">43</span>  }</div>
+                  <div class="xd-e"><span class="xd-ln">44</span>  <span class="xk-kw">throw new</span> <span class="xk-ty">WebhookError</span>(event.id, MAX_ATTEMPTS);</div>
+                  <div class="xd-e"><span class="xd-ln">45</span>}</div>
+                </div>
+              </div>
+            </figure>
+          </article>
+
+          <!-- 2 and 3: browser and media, side by side at a smaller scale -->
+          <div class="xt-pair">
+            <article class="xt-row" aria-labelledby="xt-browser-title">
+              <figure class="xt-shot xt-browser" aria-hidden="true">
+                <div class="xd-palette"><span class="xd-pal-in">browser</span><span class="xd-pal-row">Open browser pane (spike)</span></div>
+                <div class="xd-pane is-focus">
+                  <div class="xd-bbar"><span class="xd-bb">←</span><span class="xd-bb">→</span><span class="xd-bb">↻</span><span class="xd-url">http://localhost:4000/docs/api/refunds</span></div>
+                  <div class="xd-page">
+                    <div class="xd-pg-nav"><b>tidepool</b><span>Guides</span><span>API</span></div>
+                    <div class="xd-pg-doc">
+                      <p class="xd-pg-h">Refunds</p>
+                      <p class="xd-pg-code">POST /v1/refunds</p>
+                      <i></i><i></i><i class="is-short"></i>
+                    </div>
+                  </div>
+                </div>
+              </figure>
+              <div class="xt-text">
+                <span class="x-no">2</span>
+                <h3 id="xt-browser-title">Check a local page</h3>
+                <p>Open a browser pane from the command palette and load your dev server beside the terminals: back, forward, reload and a URL bar.</p>
+                <p class="xt-small">A first cut, on macOS only. Links you click in a terminal still open in your default browser.</p>
+              </div>
+            </article>
+
+            <article class="xt-row" aria-labelledby="xt-media-title">
+              <figure class="xt-shot xt-media" aria-hidden="true">
+                <div class="xd-pane xd-term is-focus">
+                  <header class="xd-head"><span class="xs-mark" data-state="finished"><svg><use href="#state-check"/></svg></span><span class="xd-name">opencode</span><span class="xd-dir">~/tidepool</span></header>
+                  <div class="xd-body">
+                    <div class="xd-l"><span class="xk-p">&gt;</span> Screenshot refunds at 390px</div>
+                    <div class="xd-l"><span class="xk-ok">✓</span> Opened <span class="xk-d">localhost:4000/docs/api/refunds</span></div>
+                    <div class="xd-l"><span class="xk-ok">✓</span> Saved <u class="xd-link">shots/refunds-390.png</u><span class="xd-cmd">⌘</span></div>
+                    <div class="xd-l"><span class="xk-p">&gt;</span> <span class="xs-caret"></span></div>
+                  </div>
+                </div>
+                <div class="xd-media">
+                  <header class="xd-mhead"><span class="xd-switch"><span class="is-on">Single</span><span>Thumbnails</span></span><span class="xd-mtitle">refunds-390.png</span></header>
+                  <div class="xd-mbody">
+                    <div class="xd-phone"><div class="xd-phone-bar"></div><div class="xd-phone-h"></div><div class="xd-phone-code"></div><i></i><i></i><i class="is-short"></i></div>
+                  </div>
+                  <footer class="xd-minfo">1 / 4 · 780×1688 · 182 KB · 40%</footer>
+                </div>
+              </figure>
+              <div class="xt-text">
+                <span class="x-no">3</span>
+                <h3 id="xt-media-title">Inspect a screenshot</h3>
+                <p>Cmd-click an image path and it opens in the media panel on the right edge. Zoom, step through the folder or switch to thumbnails.</p>
+                <p class="xt-small">The terminal keeps focus, so you can answer the agent while you look.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <footer class="xt-foot" aria-hidden="true">
+          <span class="rule"></span>
+          <svg class="foot-mark"><use href="#ecto-face"/></svg>
+          <span class="rule"></span>
+        </footer>
+      </div>
+    </section>
+
     <!-- Concept 4 Work: one task through Ecto's tools (concept 3 content), with the ecto CLI (concept 1) as the fifth step.
          Styles: work.css. Behaviour: work.js. Independent of the opening's selection and mode. -->
     <section class="work" id="work" data-step="1" aria-labelledby="work-title">
@@ -194,7 +439,7 @@
 
       <div class="work-field">
         <header class="work-head">
-          <span class="work-badge">02</span>
+          <span class="work-badge">04</span>
           <span class="work-badge-line" aria-hidden="true"></span>
           <h2 id="work-title">One task, from agent to&nbsp;shell.</h2>
           <p class="work-lede">A fictional fix to a mobile empty state in <em>harbor</em>, shown in Ecto’s light theme. The agents, an editor, a browser pane, the media panel and the <code>ecto</code> command share one window.</p>
@@ -366,9 +611,47 @@
         </footer>
       </div>
     </section>
+    <!-- Visual expansion 05: closing. Reuses the app badge treatment with a release link. -->
+    <section class="xc" id="get" aria-labelledby="get-title">
+      <div class="xc-spine" aria-hidden="true">
+        <div class="xc-spine-start">Ecto 0.1.0</div>
+        <div>macOS</div>
+        <div class="xc-spine-end">Pre-alpha</div>
+      </div>
+      <div class="xc-field">
+        <div class="xc-inner">
+          <span class="x-badge">05</span>
+          <span class="x-badge-line" aria-hidden="true"></span>
+          <h2 id="get-title">Run your agents side by side.</h2>
+          <p class="x-lede">Ecto 0.1.0 is an early pre-alpha for macOS. Builds and release notes are on GitHub.</p>
+          <dl class="xc-facts">
+            <div><dt>Release</dt><dd>0.1.0</dd></div>
+            <div><dt>Platform</dt><dd>macOS</dd></div>
+            <div><dt>Status</dt><dd>Pre-alpha</dd></div>
+            <div><dt>Agents</dt><dd>Claude Code, Codex, opencode, pi and others</dd></div>
+          </dl>
+          <aside class="app-badge xc-badge" aria-label="Ecto 0.1.0 releases">
+            <span class="ab-tile"><img src="assets/ecto-icon-256.png" alt="Ecto app icon: a mint terminal face on a black tile" width="84" height="132" loading="lazy"></span>
+            <span class="ab-text">
+              <span class="ab-kicker">Native app</span>
+              <span class="ab-sub">for macOS · pre-alpha</span>
+              <span class="ab-name">Ecto 0.1.0</span>
+              <a class="ab-btn" href="https://github.com/interzone-group/ecto/releases" target="_blank" rel="noopener noreferrer">Releases on GitHub <i aria-hidden="true"></i></a>
+            </span>
+          </aside>
+          <a class="xc-top" href="#top">Back to the top</a>
+        </div>
+        <footer class="xc-foot" aria-hidden="true">
+          <span class="rule"></span>
+          <svg class="foot-mark"><use href="#ecto-face"/></svg>
+          <span class="rule"></span>
+        </footer>
+      </div>
+    </section>
   </main>
 
   <script src="main.js"></script>
   <script src="work.js"></script>
+  <script src="expand.js"></script>
 </body>
 </html>
