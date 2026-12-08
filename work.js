@@ -11,6 +11,7 @@
   const caption = document.getElementById("work-caption");
   const focusName = document.getElementById("work-focus");
   const stepNow = document.getElementById("work-step-now");
+  const gain = document.getElementById("work-gain");
   const panes = [...work.querySelectorAll(".wk-pane")];
 
   // focus: the pane that holds Ecto's focus. open: the tool a phone shows at full width
@@ -21,35 +22,40 @@
       focus: "codex",
       open: "codex",
       label: "codex",
-      caption: "claude fixes the layout while codex waits for your approval to run its test. Answer codex; claude keeps going.",
+      caption: "claude keeps fixing the layout while codex waits for your approval to run its test. Answer codex in its own pane; claude is not interrupted.",
+      gain: "Answer one agent without stopping the others.",
     },
     2: {
       tool: "Editor",
       focus: "editor",
       open: "editor",
       label: "editor",
-      caption: "Clicking src/styles/empty-state.css:18:3 in claude’s output opens an editor split beside it, caret at line 18, column 3. The ● marks unsaved edits.",
+      caption: "Cmd-click src/styles/empty-state.css:18:3 in claude’s output. The file opens in an editor split beside it, caret at line 18, column 3. The ● marks unsaved edits.",
+      gain: "Check a change where the agent made it.",
     },
     3: {
       tool: "Browser",
       focus: "browser",
       open: "browser",
       label: "browser pane",
-      caption: "A browser pane shows the local page beside the terminal, with back, forward, reload and a URL bar. It is a first-cut pane, on macOS only.",
+      caption: "A browser pane, opened from the command palette, shows the local page beside the terminals with back, forward, reload and a URL bar. A first cut, on macOS only.",
+      gain: "See the result without switching apps.",
     },
     4: {
       tool: "Media",
       focus: "claude",
       open: null,
       label: "claude (terminal)",
-      caption: "Clicking the saved screenshot opens it in the media panel on the right edge. The terminal keeps focus, so the blue outline stays on claude.",
+      caption: "Cmd-click the saved screenshot and it opens in the media panel on the right edge. The terminal keeps focus, so the blue outline stays on claude.",
+      gain: "Review a capture while the agent keeps working.",
     },
     5: {
       tool: "Shell",
       focus: "zsh",
       open: "zsh",
       label: "zsh",
-      caption: "Scripted illustration. From a shell pane, ecto list shows the terminal panes in this group and their states; ecto prompt types a request into codex by name.",
+      caption: "Scripted illustration. ecto list prints each pane and its state. ecto prompt codex types the request and presses Return; codex starts the tests.",
+      gain: "Script the moves you make by hand.",
     },
   };
 
@@ -72,6 +78,7 @@
     capTool.textContent = s.tool;
     caption.textContent = s.caption;
     focusName.textContent = s.label;
+    if (gain) gain.textContent = s.gain;
     stepNow.textContent = String(step);
   }
 
