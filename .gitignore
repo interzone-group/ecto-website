@@ -1,0 +1,5 @@
+.DS_Store
+.playwright-mcp/
+.accepted-opening-baseline/
+.before-*/
+.extension-revision-1-baseline/

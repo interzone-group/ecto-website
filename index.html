@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ecto — Separate agents. Shared momentum.</title>
+  <meta name="description" content="Ecto is a native terminal workspace for running and directing several coding agents side by side.">
+  <link rel="icon" type="image/png" href="assets/ecto-icon-256.png">
+  <link rel="preload" href="assets/fonts/Denim-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/GT-Cinetype-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="work.css">
+  <link rel="stylesheet" href="app-badge.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <!-- Ecto face, drawn from assets/branding/ecto-app-icon.png: window, top bar, block, underscore, chevron, drips. -->
+      <symbol id="ecto-face" viewBox="0 0 64 64">
+        <path d="M9 14.5a6.5 6.5 0 0 1 6.5-6.5h33a6.5 6.5 0 0 1 6.5 6.5V45c0 2.6-2 4-3.6 4-1.7 0-2.6 1.2-2.6 3.2v2.4c0 2.2-1.7 3.9-3.9 3.9s-3.9-1.7-3.9-3.9V51c0-1.5-1-2.4-2.4-2.4s-2.4.9-2.4 2.4v5.6c0 2.4-1.9 4.3-4.3 4.3s-4.3-1.9-4.3-4.3v-4.4c0-1.7-1-2.7-2.5-2.7s-2.5 1-2.5 2.7v.6c0 2-1.6 3.6-3.6 3.6S11 54.8 11 52.8V49.6C9.8 48.8 9 47.4 9 45.6Z" fill="var(--mark-fill, none)" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M9 17.5h46" stroke="currentColor" stroke-width="2.2"/>
+        <rect x="15" y="22" width="34" height="21" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/>
+        <rect x="20.5" y="27.5" width="3.6" height="10" fill="currentColor"/>
+        <rect x="27.5" y="35.5" width="7.5" height="2.2" fill="currentColor"/>
+        <path d="M38.5 28.5l5.5 4.2-5.5 4.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="miter"/>
+      </symbol>
+      <symbol id="state-ring" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+      <symbol id="state-diamond" viewBox="0 0 12 12"><path d="M6 1.6 10.4 6 6 10.4 1.6 6Z" fill="currentColor"/></symbol>
+      <symbol id="state-dot" viewBox="0 0 12 12"><circle cx="6" cy="6" r="3.6" fill="currentColor"/></symbol>
+      <symbol id="state-check" viewBox="0 0 12 12"><path d="M2.2 6.4 4.9 9 9.8 3.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </defs>
+  </svg>
+
+  <main>
+    <div class="hero-track" id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="spine" aria-hidden="true">
+          <div class="spine-start">Ecto Terminal</div>
+          <div>Release 0.1.0</div>
+          <div class="spine-end">Pre-alpha</div>
+        </div>
+
+        <div class="field">
+          <header class="topbar">
+            <div class="rule"></div>
+            <div class="ticks" aria-hidden="true"><span></span><span></span></div>
+            <div class="topbar-row">
+              <div class="topbar-brand"><span class="brand-dot" aria-hidden="true"></span><span>ECTO 0.1.0</span><span class="topbar-mobile-extra">: <a href="https://github.com/interzone-group/ecto/releases" target="_blank" rel="noopener noreferrer">Releases</a></span></div>
+              <div class="topbar-center">Pre-alpha for macOS. [ <a href="https://github.com/interzone-group/ecto/releases" target="_blank" rel="noopener noreferrer">Releases on GitHub</a> ]</div>
+              <div></div>
+            </div>
+            <svg class="topbar-mark" aria-label="Ecto" role="img"><use href="#ecto-face"/></svg>
+          </header>
+
+          <div class="frame">
+            <div class="bracket bracket-top" aria-hidden="true">
+              <div class="bracket-labels">
+                <span class="bracket-tag"><i></i>Separate<i></i></span>
+                <span class="bracket-tag"><i></i>Together<i></i></span>
+              </div>
+            </div>
+            <div class="bracket bracket-bottom">
+              <div class="bracket-labels">
+                <div class="bracket-group">
+                  <button type="button" class="bracket-tag bracket-btn" data-go="separate" aria-pressed="true"><i></i><span>Separate</span><i></i></button>
+                  <button type="button" class="bracket-toggle" id="toggle" aria-label="Bring the terminals together" aria-pressed="false">
+                    <svg viewBox="0 0 18 18" aria-hidden="true"><rect x=".75" y=".75" width="16.5" height="16.5" rx="8.25" fill="var(--field)" stroke="currentColor" stroke-width="1.5"/><path class="icon-join" d="M4.6 6.2h3l1.4 2.8M4.6 11.8h3L9 9m0 0h4.4m-1.8-1.8L13.4 9l-1.8 1.8" fill="none" stroke="currentColor" stroke-width="1.3"/><path class="icon-split" d="M13.4 6.2h-3L9 9m4.4 2.8h-3L9 9m0 0H4.6m1.8-1.8L4.6 9l1.8 1.8" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+                  </button>
+                </div>
+                <button type="button" class="bracket-tag bracket-btn" data-go="together" aria-pressed="false"><i></i><span>Together</span><i></i></button>
+              </div>
+            </div>
+
+            <div class="stage" id="stage" data-mode="separate">
+              <div class="demo-area" id="demo-area" aria-hidden="true"></div>
+
+              <aside class="side">
+                <div class="card">
+                  <p class="card-kicker">Ecto</p>
+                  <h1 id="hero-title">Separate agents. Shared&nbsp;momentum.</h1>
+                  <p class="card-lede">One native terminal workspace for the coding agents you already run.</p>
+                  <button type="button" class="chip-btn" id="chip-toggle" aria-controls="stage"><span class="chip">Bring them together</span><svg class="chip-arrow" viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" d="M15.572 6.133 8.9 12.806 2.228 6.134h13.344Z"/></svg></button>
+                </div>
+
+                <fieldset class="rail">
+                  <legend class="rail-head"><span>Direct an agent</span><span class="rail-count">4</span></legend>
+                  <label class="rail-row" data-agent="claude"><span class="rail-name">claude</span><span class="rail-state" data-state="working"><svg><use href="#state-ring"/></svg>Working</span><input type="radio" name="agent" value="claude" checked><span class="radio" aria-hidden="true"></span></label>
+                  <label class="rail-row" data-agent="codex"><span class="rail-name">codex</span><span class="rail-state" data-state="waiting"><svg><use href="#state-diamond"/></svg>Waiting for input</span><input type="radio" name="agent" value="codex"><span class="radio" aria-hidden="true"></span></label>
+                  <label class="rail-row" data-agent="opencode"><span class="rail-name">opencode</span><span class="rail-state" data-state="finished"><svg><use href="#state-check"/></svg>Finished</span><input type="radio" name="agent" value="opencode"><span class="radio" aria-hidden="true"></span></label>
+                  <label class="rail-row" data-agent="pi"><span class="rail-name">pi</span><span class="rail-state" data-state="attention"><svg><use href="#state-dot"/></svg>Needs attention</span><input type="radio" name="agent" value="pi"><span class="radio" aria-hidden="true"></span></label>
+                  <p class="rail-foot"><span class="rail-directing" id="directing" aria-live="polite">You’re directing <b>claude</b></span><span class="rail-keys"><kbd>↑</kbd><kbd>↓</kbd> or <kbd>1</kbd>–<kbd>4</kbd></span></p>
+                </fieldset>
+              </aside>
+
+              <!-- Ecto window chrome. It appears around the panes once the terminals come together. -->
+              <div class="ecto" id="ecto" aria-hidden="true">
+                <div class="ecto-title">
+                  <span class="lights"><i></i><i></i><i></i></span>
+                  <span class="ecto-title-text">tidepool</span>
+                  <span class="ecto-title-tools"><i></i><i></i></span>
+                </div>
+                <div class="ecto-tabs">
+                  <span class="ecto-tab is-active">tidepool <em>4</em></span>
+                  <span class="ecto-tab">notes</span>
+                  <span class="ecto-tab-add">+</span>
+                </div>
+                <nav class="ecto-side">
+                  <div class="ecto-switch"><span class="is-on">Tabs</span><span>Files</span></div>
+                  <div class="ecto-group"><span>tidepool</span><span>4</span></div>
+                  <button type="button" tabindex="-1" class="ecto-row" data-agent="claude"><svg data-state="working"><use href="#state-ring"/></svg><span>claude</span><small>Claude Code</small></button>
+                  <button type="button" tabindex="-1" class="ecto-row" data-agent="codex"><svg data-state="waiting"><use href="#state-diamond"/></svg><span>codex</span><small>Codex</small></button>
+                  <button type="button" tabindex="-1" class="ecto-row" data-agent="opencode"><svg data-state="finished"><use href="#state-check"/></svg><span>opencode</span><small>opencode</small></button>
+                  <button type="button" tabindex="-1" class="ecto-row" data-agent="pi"><svg data-state="attention"><use href="#state-dot"/></svg><span>pi</span><small>pi</small></button>
+                  <div class="ecto-group ecto-group-muted"><span>notes</span><span>1</span></div>
+                  <div class="ecto-row ecto-row-muted"><span class="blank"></span><span>zsh</span><small>~/tidepool</small></div>
+                </nav>
+              </div>
+
+              <!-- Four agents. Each is a separate terminal window first, then a pane in the Ecto window. -->
+              <article class="agent" data-agent="claude" data-i="0" aria-hidden="true">
+                <header class="agent-bar"><span class="lights"><i></i><i></i><i></i></span><span class="agent-title">claude<span class="agent-sub"> — tidepool</span></span><span class="agent-state" data-state="working"><svg><use href="#state-ring"/></svg><span>Working</span></span><span class="agent-tools"><i></i><i></i></span></header>
+                <div class="agent-body"><div class="t"><span class="a">●</span> List <span class="d">src/webhooks</span></div><div class="t d">  ⎿  Listed 14 paths</div><div class="t"><span class="a">●</span> Read <span class="d">src/webhooks/queue.ts</span></div><div class="t d">  ⎿  Read 212 lines</div><div class="t"><span class="a">●</span> Search(<span class="d">"sendWebhook"</span>)</div><div class="t d">  ⎿  Found 3 call sites</div><div class="t"><span class="p">&gt;</span> Add retry with backoff to the webhook sender</div><div class="t"><span class="a">●</span> Read <span class="d">src/webhooks/send.ts</span></div><div class="t"><span class="a">●</span> Update(src/webhooks/send.ts)</div><div class="t d">  ⎿  Added 18 lines, removed 3</div><div class="t"><span class="a spin">✻</span> Running tests… <span class="d">(14s · esc to interrupt)</span></div><div class="t prompt"><span class="p">&gt;</span> <span class="caret"></span></div></div>
+              </article>
+
+              <article class="agent" data-agent="codex" data-i="1" aria-hidden="true">
+                <header class="agent-bar"><span class="lights"><i></i><i></i><i></i></span><span class="agent-title">codex<span class="agent-sub"> — tidepool</span></span><span class="agent-state" data-state="waiting"><svg><use href="#state-diamond"/></svg><span>Waiting for input</span></span><span class="agent-tools"><i></i><i></i></span></header>
+                <div class="agent-body"><div class="t"><span class="d">•</span> Ran <span class="d">ls migrations</span></div><div class="t d">  └ last: 0041_add_invoices.sql</div><div class="t"><span class="d">•</span> Explored <span class="d">db/schema.ts</span></div><div class="t d">  └ 41 files, 3 migrations</div><div class="t"><span class="p">›</span> Write a migration for invoice due dates</div><div class="t"><span class="d">•</span> Created <span class="d">migrations/0042_invoice_due.sql</span></div><div class="t"><span class="w">Run it against the local database?</span></div><div class="t"><span class="p">›</span> 1. Yes, run it once</div><div class="t d">  2. No, keep the file only</div><div class="t prompt"><span class="p">›</span> <span class="caret"></span></div></div>
+              </article>
+
+              <article class="agent" data-agent="opencode" data-i="2" aria-hidden="true">
+                <header class="agent-bar"><span class="lights"><i></i><i></i><i></i></span><span class="agent-title">opencode<span class="agent-sub"> — tidepool</span></span><span class="agent-state" data-state="finished"><svg><use href="#state-check"/></svg><span>Finished</span></span><span class="agent-tools"><i></i><i></i></span></header>
+                <div class="agent-body"><div class="t"><span class="ok">✓</span> Read <span class="d">src/api/schema.ts</span></div><div class="t"><span class="ok">✓</span> Read <span class="d">docs/api/charges.md</span></div><div class="t"><span class="ok">✓</span> Read <span class="d">src/api/refunds.ts</span></div><div class="t d">  6 examples, 2 error shapes</div><div class="t"><span class="p">&gt;</span> Document the /v1/refunds endpoint</div><div class="t"><span class="ok">✓</span> Wrote <span class="d">docs/api/refunds.md</span></div><div class="t"><span class="ok">✓</span> Checked 6 request examples</div><div class="t d">  Done in 2m 41s</div><div class="t prompt"><span class="p">&gt;</span> <span class="caret"></span></div></div>
+              </article>
+
+              <article class="agent" data-agent="pi" data-i="3" aria-hidden="true">
+                <header class="agent-bar"><span class="lights"><i></i><i></i><i></i></span><span class="agent-title">pi<span class="agent-sub"> — tidepool</span></span><span class="agent-state" data-state="attention"><svg><use href="#state-dot"/></svg><span>Needs attention</span></span><span class="agent-tools"><i></i><i></i></span></header>
+                <div class="agent-body"><div class="t"><span class="a">●</span> grep <span class="d">"date-lib"</span></div><div class="t d">  12 imports in 7 files</div><div class="t"><span class="a">●</span> bun update <span class="d">date-lib</span></div><div class="t d">  date-lib 3.6.0 → 4.1.2</div><div class="t"><span class="p">&gt;</span> Upgrade the date library to v4</div><div class="t"><span class="a">●</span> bun test <span class="d">src/billing</span></div><div class="t"><span class="e">✗</span> 3 failing in <span class="d">period.test.ts</span></div><div class="t d">  Keep the v3 shim or rewrite the helpers?</div><div class="t prompt"><span class="p">&gt;</span> <span class="caret"></span></div></div>
+              </article>
+            </div>
+          </div>
+
+          <footer class="field-foot" aria-hidden="true">
+            <span class="rule"></span>
+            <svg class="foot-mark"><use href="#ecto-face"/></svg>
+            <span class="rule"></span>
+          </footer>
+
+          <a class="sticker" href="https://github.com/interzone-group/ecto/releases" target="_blank" rel="noopener noreferrer" title="Ecto releases on GitHub">Ecto<br>releases</a>
+        </div>
+      </section>
+    </div>
+
+    <section class="explain" aria-labelledby="explain-title">
+      <div class="explain-rail explain-rail-left" aria-hidden="true"></div>
+      <div class="explain-rail explain-rail-right" aria-hidden="true"></div>
+      <div class="explain-inner">
+        <span class="badge">01</span>
+        <span class="badge-line" aria-hidden="true"></span>
+        <h2 id="explain-title">You direct. Every agent stays in&nbsp;view.</h2>
+        <p class="explain-lede">Claude Code, Codex, opencode and pi each keep their own pane, shell and scrollback.</p>
+        <p>Ecto puts them side by side in one native window and shows what each one is doing. When one is waiting for you, you see it, pick it and answer it. The agents keep their own work; you decide who to answer next.</p>
+        <ul class="legend" aria-label="Pane states Ecto shows">
+          <li data-state="working"><svg aria-hidden="true"><use href="#state-ring"/></svg>Working</li>
+          <li data-state="waiting"><svg aria-hidden="true"><use href="#state-diamond"/></svg>Waiting for input</li>
+          <li data-state="attention"><svg aria-hidden="true"><use href="#state-dot"/></svg>Needs attention</li>
+          <li data-state="finished"><svg aria-hidden="true"><use href="#state-check"/></svg>Finished</li>
+        </ul>
+        <p class="explain-note">Ecto reads each pane’s state from its agent and shell. Panes and agents are also reachable from the bundled <code>ecto</code> command line.</p>
+        <aside class="app-badge" aria-label="Ecto 0.1.0">
+          <span class="ab-tile"><img src="assets/ecto-icon-256.png" alt="Ecto app icon: a mint terminal face on a black tile" width="84" height="132"></span>
+          <span class="ab-text">
+            <span class="ab-kicker">Native app</span>
+            <span class="ab-sub">for macOS · pre-alpha</span>
+            <span class="ab-name">Ecto 0.1.0</span>
+            <a class="ab-btn" href="#work">See the workflow <i aria-hidden="true"></i></a>
+          </span>
+        </aside>
+      </div>
+      <footer class="explain-foot" aria-hidden="true">
+        <span class="rule"></span>
+        <svg class="foot-mark"><use href="#ecto-face"/></svg>
+        <span class="rule"></span>
+      </footer>
+    </section>
+
+    <!-- Concept 4 Work: one task through Ecto's tools (concept 3 content), with the ecto CLI (concept 1) as the fifth step.
+         Styles: work.css. Behaviour: work.js. Independent of the opening's selection and mode. -->
+    <section class="work" id="work" data-step="1" aria-labelledby="work-title">
+      <div class="work-spine" aria-hidden="true">
+        <div class="work-spine-start">Work</div>
+        <div>One task</div>
+        <div class="work-spine-end">Light theme</div>
+      </div>
+
+      <div class="work-field">
+        <header class="work-head">
+          <span class="work-badge">02</span>
+          <span class="work-badge-line" aria-hidden="true"></span>
+          <h2 id="work-title">One task, from agent to&nbsp;shell.</h2>
+          <p class="work-lede">A fictional fix to a mobile empty state in <em>harbor</em>, shown in Ecto’s light theme. The agents, an editor, a browser pane, the media panel and the <code>ecto</code> command share one window.</p>
+        </header>
+
+        <div class="work-frame">
+          <div class="work-bracket work-bracket-top" aria-hidden="true">
+            <div class="work-bracket-labels">
+              <span class="work-tag"><i></i>Agents<i></i></span>
+              <span class="work-tag"><i></i>Shell<i></i></span>
+            </div>
+          </div>
+          <div class="work-bracket work-bracket-bottom" aria-hidden="true"></div>
+
+          <div class="work-stage">
+            <div class="work-product">
+              <!-- Ecto window, ecto-light theme (crates/ecto_theme Theme::light). Panes of one split tab; the media panel docks on the right. -->
+              <div class="wk-win" aria-hidden="true">
+                <div class="wk-title">
+                  <span class="wk-lights"><i></i><i></i><i></i></span>
+                  <span class="wk-title-text">harbor</span>
+                  <span class="wk-title-tools"><i></i><i></i></span>
+                </div>
+                <div class="wk-tabs">
+                  <span class="wk-tab is-active">harbor</span>
+                  <span class="wk-tab">site</span>
+                  <span class="wk-tab-add">+</span>
+                </div>
+                <div class="wk-body">
+                  <div class="wk-panes">
+                    <div class="wk-col wk-col-left">
+                      <section class="wk-pane wk-term" data-pane="claude">
+                        <header class="wk-head"><span class="wk-mark" data-state="working"><svg><use href="#state-ring"/></svg></span><span class="wk-name">claude</span><span class="wk-dir">~/harbor</span><span class="wk-btns"><svg viewBox="0 0 12 12"><path d="M7 2h3v3M5 10H2V7M10 2 6.6 5.4M2 10l3.4-3.4" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><svg viewBox="0 0 12 12"><path d="m3 3 6 6m0-6-6 6" fill="none" stroke="currentColor" stroke-width="1.1"/></svg></span></header>
+                        <div class="wk-tbody">
+                          <div class="wk-l"><span class="k-p">&gt;</span> Fix the empty state at 390px</div>
+                          <div class="wk-l"><span class="k-g">●</span> Update(<span class="k-d">src/styles/empty-state.css</span>)</div>
+                          <div class="wk-l k-d">  ⎿  width: min(100%, 420px)</div>
+                          <div class="wk-l"><span class="k-g">●</span> Bash(<span class="k-d">pnpm test empty-state</span>)</div>
+                          <div class="wk-l k-d">  ⎿  6 passed (1.4s)</div>
+                          <div class="wk-l"><span class="k-g">●</span> Edited <u class="wk-link" data-link="path">src/styles/empty-state.css:18:3</u></div>
+                          <div class="wk-l"><span class="k-g">●</span> Saved <u class="wk-link" data-link="image">shots/empty-state-390.png</u></div>
+                          <div class="wk-l"><span class="k-o">✻</span> Checking 768px… <span class="k-d">(12s)</span></div>
+                        </div>
+                      </section>
+
+                      <section class="wk-pane wk-term is-focus is-open" data-pane="codex">
+                        <header class="wk-head"><span class="wk-mark wk-v1" data-state="waiting"><svg><use href="#state-diamond"/></svg></span><span class="wk-mark wk-v2" data-state="finished"><svg><use href="#state-check"/></svg></span><span class="wk-mark wk-v3" data-state="working"><svg><use href="#state-ring"/></svg></span><span class="wk-name">codex</span><span class="wk-dir">~/harbor</span><span class="wk-btns"><svg viewBox="0 0 12 12"><path d="M7 2h3v3M5 10H2V7M10 2 6.6 5.4M2 10l3.4-3.4" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><svg viewBox="0 0 12 12"><path d="m3 3 6 6m0-6-6 6" fill="none" stroke="currentColor" stroke-width="1.1"/></svg></span></header>
+                        <div class="wk-tbody wk-v1">
+                          <div class="wk-l"><span class="k-p">›</span> Add a test for the 390px empty state</div>
+                          <div class="wk-l"><span class="k-d">•</span> Wrote <span class="k-d">tests/empty-state.spec.ts</span> <span class="k-g">+38</span></div>
+                          <div class="wk-l k-q">  Run pnpm playwright test empty-state?</div>
+                          <div class="wk-l"><span class="k-p">›</span> 1. Yes, run it once</div>
+                          <div class="wk-l k-d">  2. No, keep the file only</div>
+                        </div>
+                        <div class="wk-tbody wk-v2">
+                          <div class="wk-l"><span class="k-p">›</span> Add a test for the 390px empty state</div>
+                          <div class="wk-l"><span class="k-d">•</span> Wrote <span class="k-d">tests/empty-state.spec.ts</span> <span class="k-g">+38</span></div>
+                          <div class="wk-l"><span class="k-d">•</span> Ran <span class="k-d">pnpm playwright test empty-state</span></div>
+                          <div class="wk-l k-d">  └ 3 passed (4.1s)</div>
+                          <div class="wk-l"><span class="k-p">›</span></div>
+                        </div>
+                        <div class="wk-tbody wk-v3">
+                          <div class="wk-l"><span class="k-d">•</span> Ran <span class="k-d">pnpm playwright test empty-state</span></div>
+                          <div class="wk-l k-d">  └ 3 passed (4.1s)</div>
+                          <div class="wk-l"><span class="k-p">›</span> run the migration tests</div>
+                          <div class="wk-l"><span class="k-d">•</span> Running <span class="k-d">pnpm test:migrations</span>…</div>
+                        </div>
+                      </section>
+
+                      <section class="wk-pane wk-term" data-pane="zsh">
+                        <header class="wk-head"><span class="wk-name">zsh</span><span class="wk-dir">~/harbor</span><span class="wk-scripted">Scripted illustration</span><span class="wk-btns"><svg viewBox="0 0 12 12"><path d="M7 2h3v3M5 10H2V7M10 2 6.6 5.4M2 10l3.4-3.4" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><svg viewBox="0 0 12 12"><path d="m3 3 6 6m0-6-6 6" fill="none" stroke="currentColor" stroke-width="1.1"/></svg></span></header>
+                        <div class="wk-tbody wk-shell-idle">
+                          <div class="wk-l"><span class="k-b">harbor</span> %</div>
+                        </div>
+                        <div class="wk-tbody wk-shell-cli">
+                          <div class="wk-l"><span class="k-b">harbor</span> % ecto list</div>
+                          <div class="wk-l"> 1 claude claude running harbor 1 /Users/you/harbor</div>
+                          <div class="wk-l"> 2 codex codex idle harbor 1 /Users/you/harbor</div>
+                          <div class="wk-l">*5 ecto ecto running harbor 1 /Users/you/harbor</div>
+                          <div class="wk-l"><span class="k-b">harbor</span> % ecto prompt codex "run the migration tests"</div>
+                          <div class="wk-l">submitted state_change_seq=7</div>
+                          <div class="wk-l"><span class="k-b">harbor</span> %</div>
+                        </div>
+                      </section>
+                    </div>
+
+                    <div class="wk-col wk-col-right">
+                      <section class="wk-pane wk-editor" data-pane="editor">
+                        <header class="wk-head"><span class="wk-name">● empty-state.css</span><span class="wk-dir">~/harbor/src/styles</span><span class="wk-btns"><svg viewBox="0 0 12 12"><path d="M7 2h3v3M5 10H2V7M10 2 6.6 5.4M2 10l3.4-3.4" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><svg viewBox="0 0 12 12"><path d="m3 3 6 6m0-6-6 6" fill="none" stroke="currentColor" stroke-width="1.1"/></svg></span></header>
+                        <div class="wk-ebody">
+                          <div class="wk-e"><span class="wk-ln">12</span><span class="c-sel">.empty-state</span> <span class="c-pn">{</span></div>
+                          <div class="wk-e"><span class="wk-ln">13</span>  <span class="c-prop">display</span><span class="c-pn">:</span> grid<span class="c-pn">;</span></div>
+                          <div class="wk-e"><span class="wk-ln">14</span>  <span class="c-prop">gap</span><span class="c-pn">:</span> <span class="c-num">16px</span><span class="c-pn">;</span></div>
+                          <div class="wk-e"><span class="wk-ln">15</span><span class="c-pn">}</span></div>
+                          <div class="wk-e"><span class="wk-ln">16</span></div>
+                          <div class="wk-e"><span class="wk-ln">17</span><span class="c-sel">.empty-state</span> <span class="c-tag">img</span> <span class="c-pn">{</span></div>
+                          <div class="wk-e wk-caret-line"><span class="wk-ln">18</span>  <span class="wk-caret"></span><span class="c-prop">width</span><span class="c-pn">:</span> <span class="c-fn">min</span><span class="c-pn">(</span><span class="c-num">100%</span><span class="c-pn">,</span> <span class="c-num">420px</span><span class="c-pn">);</span></div>
+                          <div class="wk-e"><span class="wk-ln">19</span>  <span class="c-prop">height</span><span class="c-pn">:</span> auto<span class="c-pn">;</span></div>
+                          <div class="wk-e"><span class="wk-ln">20</span><span class="c-pn">}</span></div>
+                          <div class="wk-e"><span class="wk-ln">21</span></div>
+                          <div class="wk-e"><span class="wk-ln">22</span><span class="c-sel">.empty-state</span> <span class="c-sel">.button</span> <span class="c-pn">{</span></div>
+                          <div class="wk-e"><span class="wk-ln">23</span>  <span class="c-prop">white-space</span><span class="c-pn">:</span> nowrap<span class="c-pn">;</span></div>
+                        </div>
+                      </section>
+
+                      <section class="wk-pane wk-browser" data-pane="browser">
+                        <header class="wk-head wk-head-empty"><span class="wk-name"></span><span class="wk-btns"><svg viewBox="0 0 12 12"><path d="M7 2h3v3M5 10H2V7M10 2 6.6 5.4M2 10l3.4-3.4" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><svg viewBox="0 0 12 12"><path d="m3 3 6 6m0-6-6 6" fill="none" stroke="currentColor" stroke-width="1.1"/></svg></span></header>
+                        <div class="wk-bbar"><span class="wk-bb">←</span><span class="wk-bb">→</span><span class="wk-bb">↻</span><span class="wk-url">http://localhost:5173/shipments</span></div>
+                        <div class="wk-page">
+                          <div class="wk-pg-nav"><b>harbor</b><span>Shipments</span><span>Carriers</span><span>Settings</span></div>
+                          <div class="wk-pg-empty">
+                            <div class="wk-pg-art"><i></i><i></i><i></i></div>
+                            <p class="wk-pg-h">No shipments yet</p>
+                            <p class="wk-pg-p">Create one, or import a CSV from your carrier.</p>
+                            <span class="wk-pg-btn">New shipment</span>
+                          </div>
+                        </div>
+                      </section>
+                    </div>
+                  </div>
+
+                  <aside class="wk-media" data-pane="media">
+                    <div class="wk-media-in">
+                      <header class="wk-mhead"><span class="wk-switch"><span class="is-on">Single</span><span>Thumbnails</span></span><span class="wk-mtitle">empty-state-390.png</span><span class="wk-mclose">×</span></header>
+                      <div class="wk-mbody">
+                        <div class="wk-shot">
+                          <div class="wk-shot-bar"></div>
+                          <div class="wk-pg-art wk-shot-art"><i></i><i></i><i></i></div>
+                          <div class="wk-shot-h"></div>
+                          <div class="wk-shot-p"></div>
+                          <div class="wk-shot-p wk-shot-short"></div>
+                          <div class="wk-shot-btn"></div>
+                        </div>
+                      </div>
+                      <footer class="wk-minfo">2 / 6 · 780×1688 · 214 KB · 45%</footer>
+                    </div>
+                  </aside>
+                </div>
+              </div>
+              <p class="work-phone-note">On a phone this is a responsive web illustration of Ecto’s desktop window, not a mobile app: the step’s tool opens at full width and the other panes keep their headers.</p>
+            </div>
+
+            <aside class="work-side">
+              <div class="work-rail">
+                <p class="work-rail-head"><span>Follow one task</span><span class="work-rail-count">5</span></p>
+                <div class="work-steps" role="tablist" aria-label="Work steps" aria-orientation="vertical">
+                  <button type="button" class="work-step" role="tab" id="work-tab-1" data-step="1" aria-selected="true" aria-controls="work-panel" tabindex="0"><span class="work-step-name"><span class="work-step-no">01</span>Agents</span><span class="work-step-sub">Answer the one that waits</span><span class="work-radio" aria-hidden="true"></span></button>
+                  <button type="button" class="work-step" role="tab" id="work-tab-2" data-step="2" aria-selected="false" aria-controls="work-panel" tabindex="-1"><span class="work-step-name"><span class="work-step-no">02</span>Editor</span><span class="work-step-sub">Open the file at line 18</span><span class="work-radio" aria-hidden="true"></span></button>
+                  <button type="button" class="work-step" role="tab" id="work-tab-3" data-step="3" aria-selected="false" aria-controls="work-panel" tabindex="-1"><span class="work-step-name"><span class="work-step-no">03</span>Browser</span><span class="work-step-sub">Check the local page</span><span class="work-radio" aria-hidden="true"></span></button>
+                  <button type="button" class="work-step" role="tab" id="work-tab-4" data-step="4" aria-selected="false" aria-controls="work-panel" tabindex="-1"><span class="work-step-name"><span class="work-step-no">04</span>Media</span><span class="work-step-sub">Review the screenshot</span><span class="work-radio" aria-hidden="true"></span></button>
+                  <button type="button" class="work-step" role="tab" id="work-tab-5" data-step="5" aria-selected="false" aria-controls="work-panel" tabindex="-1"><span class="work-step-name"><span class="work-step-no">05</span>Shell</span><span class="work-step-sub">List and prompt panes</span><span class="work-radio" aria-hidden="true"></span></button>
+                </div>
+                <p class="work-rail-foot"><span>Step <b id="work-step-now">1</b> of 5</span><span class="work-keys"><kbd>↑</kbd><kbd>↓</kbd> Home End</span></p>
+              </div>
+
+              <div class="work-card" id="work-panel" role="tabpanel" aria-labelledby="work-tab-1" tabindex="0">
+                <p class="work-card-kicker"><span id="work-cap-no">01</span><span id="work-cap-tool">Agents</span></p>
+                <p class="work-card-text" id="work-caption" aria-live="polite">claude fixes the layout while codex waits for your approval to run its test. Answer codex; claude keeps going.</p>
+                <p class="work-card-focus"><span class="work-swatch" aria-hidden="true"></span><span>Focus in Ecto: <b id="work-focus">codex</b></span></p>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <footer class="work-foot" aria-hidden="true">
+          <span class="rule"></span>
+          <svg class="foot-mark"><use href="#ecto-face"/></svg>
+          <span class="rule"></span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script src="main.js"></script>
+  <script src="work.js"></script>
+</body>
+</html>
