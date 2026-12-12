@@ -46,8 +46,8 @@
             <div class="rule"></div>
             <div class="ticks" aria-hidden="true"><span></span><span></span></div>
             <div class="topbar-row">
-              <div class="topbar-brand"><span class="brand-dot" aria-hidden="true"></span><span>ECTO 0.1.0</span><span class="topbar-mobile-extra">: <a href="https://github.com/interzone-group/ecto/releases" target="_blank" rel="noopener noreferrer">Releases</a></span></div>
-              <div class="topbar-center">Pre-alpha for macOS. [ <a href="https://github.com/interzone-group/ecto/releases" target="_blank" rel="noopener noreferrer">Releases on GitHub</a> ]</div>
+              <div class="topbar-brand"><span class="brand-dot" aria-hidden="true"></span><span>ECTO 0.1.0</span><span class="topbar-mobile-extra">: <a href="https://github.com/interzone-group/ecto-releases/releases" target="_blank" rel="noopener noreferrer">Releases</a></span></div>
+              <div class="topbar-center">Pre-alpha for macOS. [ <a href="https://github.com/interzone-group/ecto-releases/releases" target="_blank" rel="noopener noreferrer">Releases on GitHub</a> ]</div>
               <div></div>
             </div>
             <svg class="topbar-mark" aria-label="Ecto" role="img"><use href="#ecto-face"/></svg>
@@ -130,7 +130,7 @@
 
               <article class="agent" data-agent="opencode" data-i="2" aria-hidden="true">
                 <header class="agent-bar"><span class="lights"><i></i><i></i><i></i></span><span class="agent-title">opencode<span class="agent-sub"> — tidepool</span></span><span class="agent-state" data-state="finished"><svg><use href="#state-check"/></svg><span>Finished</span></span><span class="agent-tools"><i></i><i></i></span></header>
-                <div class="agent-body"><div class="t"><span class="ok">✓</span> Read <span class="d">src/api/schema.ts</span></div><div class="t"><span class="ok">✓</span> Read <span class="d">docs/api/charges.md</span></div><div class="t"><span class="ok">✓</span> Read <span class="d">src/api/refunds.ts</span></div><div class="t d">  6 examples, 2 error shapes</div><div class="t"><span class="p">&gt;</span> Document the /v1/refunds endpoint</div><div class="t"><span class="ok">✓</span> Wrote <span class="d">docs/api/refunds.md</span></div><div class="t"><span class="ok">✓</span> Checked 6 request examples</div><div class="t d">  Done in 2m 41s</div><div class="t prompt"><span class="p">&gt;</span> <span class="caret"></span></div></div>
+                <div class="agent-body"><div class="t"><span class="ok">✓</span> Read <span class="d">src/api/schema.ts</span></div><div class="t"><span class="ok">✓</span> Read <span class="d">docs/api/activity.md</span></div><div class="t"><span class="ok">✓</span> Read <span class="d">src/api/activity.ts</span></div><div class="t d">  6 examples, 2 error shapes</div><div class="t"><span class="p">&gt;</span> Document /v1/activity endpoint</div><div class="t"><span class="ok">✓</span> Wrote <span class="d">docs/api/activity.md</span></div><div class="t"><span class="ok">✓</span> Checked 6 request examples</div><div class="t d">  Done in 2m 41s</div><div class="t prompt"><span class="p">&gt;</span> <span class="caret"></span></div></div>
               </article>
 
               <article class="agent" data-agent="pi" data-i="3" aria-hidden="true">
@@ -146,7 +146,7 @@
             <span class="rule"></span>
           </footer>
 
-          <a class="sticker" href="https://github.com/interzone-group/ecto/releases" target="_blank" rel="noopener noreferrer" title="Ecto releases on GitHub">Ecto<br>releases</a>
+          <a class="sticker" href="https://github.com/interzone-group/ecto-releases/releases" target="_blank" rel="noopener noreferrer" title="Ecto releases on GitHub">Ecto<br>releases</a>
         </div>
       </section>
     </div>
@@ -242,7 +242,7 @@
                   <section class="xs-pane" data-pane="opencode">
                     <header class="xs-head"><span class="xs-mark" data-state="finished"><svg><use href="#state-check"/></svg></span><span class="xs-name">opencode</span><span class="xs-dir">~/tidepool</span></header>
                     <div class="xs-tail xs-tail-tip">
-                      <div class="xs-l"><span class="xk-ok">✓</span> Wrote <span class="xk-d">docs/api/refunds.md</span></div>
+                      <div class="xs-l"><span class="xk-ok">✓</span> Wrote <span class="xk-d">docs/api/activity.md</span></div>
                       <div class="xs-l"><span class="xk-ok">✓</span> Checked 6 request examples</div>
                       <div class="xs-l xk-d">  Done in 2m 41s</div>
                     </div>
@@ -281,9 +281,9 @@
         </div>
 
         <ol class="xs-points">
-          <li><span class="x-no">01</span><h3>Own shell, own scrollback</h3><p>Every pane is a separate shell with its own scrollback, 10 MB by default, restored with the window after a relaunch. What you type in one pane never reaches another.</p></li>
-          <li><span class="x-no">02</span><h3>State where you look</h3><p>The mark sits on the pane header and the sidebar row, and a tab you’re not on shows when one of its panes needs you. Hover a mark to see who reported it and when.</p></li>
-          <li><span class="x-no">03</span><h3>Choose who to answer</h3><p>Jump straight to the next pane that needs you, or filter the sidebar to the tabs that do. Working agents carry on while you answer.</p></li>
+          <li><span class="xs-pt">Panes</span><h3>Own shell, own scrollback</h3><p>Every pane is a separate shell with its own scrollback, 10 MB by default, restored with the window after a relaunch. What you type in one pane never reaches another.</p></li>
+          <li><span class="xs-pt">Marks</span><h3>State where you look</h3><p>The mark sits on the pane header and the sidebar row, and a tab you’re not on shows when one of its panes needs you. Hover a mark to see who reported it and when.</p></li>
+          <li><span class="xs-pt">Next pane</span><h3>Choose who to answer</h3><p>Jump straight to the next pane that needs you, or filter the sidebar to the tabs that do. Working agents carry on while you answer.</p></li>
         </ol>
 
         <footer class="xs-foot" aria-hidden="true">
@@ -303,9 +303,9 @@
       </div>
 
       <div class="xt-field">
-        <header class="x-head">
-          <span class="x-badge">03</span>
-          <span class="x-badge-line" aria-hidden="true"></span>
+        <div class="xt-intro">
+        <header class="x-head xt-head">
+          <span class="xt-head-mark"><span class="x-badge">03</span><span class="x-badge-line" aria-hidden="true"></span></span>
           <h2 id="tools-title">Follow the work without leaving the&nbsp;window.</h2>
           <p class="x-lede">What an agent changes, serves or captures opens beside its terminal, in the same tab. Check it, then go back to the agent.</p>
         </header>
@@ -328,6 +328,7 @@
           </div>
           <figcaption class="xt-map-cap">One tab of one window. The editor and browser are panes in the split; the media panel docks on the window’s right edge.</figcaption>
         </figure>
+        </div>
 
         <div class="xt-rows">
           <!-- 1. Editor: a large close-up -->
@@ -347,19 +348,19 @@
                   <div class="xd-l xk-d">  ⎿  Read 212 lines</div>
                   <div class="xd-l"><span class="xk-a">●</span> Update(<span class="xk-d">src/webhooks/send.ts</span>)</div>
                   <div class="xd-l xk-d">  ⎿  Added 18 lines, removed 3</div>
-                  <div class="xd-l"><span class="xk-a">●</span> Edited <u class="xd-link">src/webhooks/send.ts:42:5</u><span class="xd-cmd">⌘</span></div>
+                  <div class="xd-l"><span class="xk-a">●</span> Edited <span class="xd-nw"><u class="xd-link">src/webhooks/send.ts:42:5</u><span class="xd-cmd">⌘</span></span></div>
                 </div>
               </div>
               <div class="xd-pane xd-ed is-focus">
                 <header class="xd-head"><span class="xd-name">send.ts</span><span class="xd-dir">~/tidepool/src/webhooks</span></header>
                 <div class="xd-code">
-                  <div class="xd-e"><span class="xd-ln">38</span><span class="xk-kw">export async function</span> <span class="xk-fn">sendWebhook</span>(event: <span class="xk-ty">WebhookEvent</span>) {</div>
-                  <div class="xd-e"><span class="xd-ln">39</span>  <span class="xk-kw">for</span> (<span class="xk-kw">let</span> attempt = <span class="xk-num">0</span>; attempt &lt; MAX_ATTEMPTS; attempt++) {</div>
-                  <div class="xd-e"><span class="xd-ln">40</span>    <span class="xk-kw">const</span> res = <span class="xk-kw">await</span> <span class="xk-fn">post</span>(event.url, event.body);</div>
+                  <div class="xd-e"><span class="xd-ln">38</span><span class="xk-kw">export async function</span> <span class="xk-fn">send</span>(ev: <span class="xk-ty">Hook</span>) {</div>
+                  <div class="xd-e"><span class="xd-ln">39</span>  <span class="xk-kw">for</span> (<span class="xk-kw">let</span> i = <span class="xk-num">0</span>; i &lt; TRIES; i++) {</div>
+                  <div class="xd-e"><span class="xd-ln">40</span>    <span class="xk-kw">const</span> res = <span class="xk-kw">await</span> <span class="xk-fn">post</span>(ev);</div>
                   <div class="xd-e"><span class="xd-ln">41</span>    <span class="xk-kw">if</span> (res.ok) <span class="xk-kw">return</span> res;</div>
-                  <div class="xd-e is-caret"><span class="xd-ln">42</span>    <span class="xd-caret"></span><span class="xk-kw">await</span> <span class="xk-fn">sleep</span>(<span class="xk-fn">backoff</span>(attempt));</div>
+                  <div class="xd-e is-caret"><span class="xd-ln">42</span>    <span class="xd-caret"></span><span class="xk-kw">await</span> <span class="xk-fn">sleep</span>(<span class="xk-fn">backoff</span>(i));</div>
                   <div class="xd-e"><span class="xd-ln">43</span>  }</div>
-                  <div class="xd-e"><span class="xd-ln">44</span>  <span class="xk-kw">throw new</span> <span class="xk-ty">WebhookError</span>(event.id, MAX_ATTEMPTS);</div>
+                  <div class="xd-e"><span class="xd-ln">44</span>  <span class="xk-kw">throw new</span> <span class="xk-ty">SendError</span>(ev, TRIES);</div>
                   <div class="xd-e"><span class="xd-ln">45</span>}</div>
                 </div>
               </div>
@@ -372,13 +373,17 @@
               <figure class="xt-shot xt-browser" aria-hidden="true">
                 <div class="xd-palette"><span class="xd-pal-in">browser</span><span class="xd-pal-row">Open browser pane (spike)</span></div>
                 <div class="xd-pane is-focus">
-                  <div class="xd-bbar"><span class="xd-bb">←</span><span class="xd-bb">→</span><span class="xd-bb">↻</span><span class="xd-url">http://localhost:4000/docs/api/refunds</span></div>
+                  <div class="xd-bbar"><span class="xd-bb">←</span><span class="xd-bb">→</span><span class="xd-bb">↻</span><span class="xd-url">http://localhost:4000/docs/api/activity</span></div>
                   <div class="xd-page">
-                    <div class="xd-pg-nav"><b>tidepool</b><span>Guides</span><span>API</span></div>
+                    <div class="xd-pg-nav"><b>tidepool</b><span>Guides</span><span class="is-on">API</span></div>
                     <div class="xd-pg-doc">
-                      <p class="xd-pg-h">Refunds</p>
-                      <p class="xd-pg-code">POST /v1/refunds</p>
-                      <i></i><i></i><i class="is-short"></i>
+                      <p class="xd-pg-h">Activity</p>
+                      <p class="xd-pg-p">Recent project events, newest first: pane starts and exits, file writes and screenshots.</p>
+                      <p class="xd-pg-code"><b>GET</b> /v1/activity</p>
+                      <dl class="xd-pg-params">
+                        <div><dt>project</dt><dd><em>string · required</em> The project to list events for.</dd></div>
+                        <div><dt>limit</dt><dd><em>integer</em> Defaults to 20 events.</dd></div>
+                      </dl>
                     </div>
                   </div>
                 </div>
@@ -396,16 +401,25 @@
                 <div class="xd-pane xd-term is-focus">
                   <header class="xd-head"><span class="xs-mark" data-state="finished"><svg><use href="#state-check"/></svg></span><span class="xd-name">opencode</span><span class="xd-dir">~/tidepool</span></header>
                   <div class="xd-body">
-                    <div class="xd-l"><span class="xk-p">&gt;</span> Screenshot refunds at 390px</div>
-                    <div class="xd-l"><span class="xk-ok">✓</span> Opened <span class="xk-d">localhost:4000/docs/api/refunds</span></div>
-                    <div class="xd-l"><span class="xk-ok">✓</span> Saved <u class="xd-link">shots/refunds-390.png</u><span class="xd-cmd">⌘</span></div>
+                    <div class="xd-l"><span class="xk-p">&gt;</span> Screenshot activity at 390px</div>
+                    <div class="xd-l"><span class="xk-ok">✓</span> Opened <span class="xk-d">localhost:4000/docs/api/<wbr>activity</span></div>
+                    <div class="xd-l"><span class="xk-ok">✓</span> Saved <span class="xd-nw"><u class="xd-link">shots/activity-390.png</u><span class="xd-cmd">⌘</span></span></div>
                     <div class="xd-l"><span class="xk-p">&gt;</span> <span class="xs-caret"></span></div>
                   </div>
                 </div>
                 <div class="xd-media">
-                  <header class="xd-mhead"><span class="xd-switch"><span class="is-on">Single</span><span>Thumbnails</span></span><span class="xd-mtitle">refunds-390.png</span></header>
+                  <header class="xd-mhead"><span class="xd-switch"><span class="is-on">Single</span><span>Thumbnails</span></span><span class="xd-mtitle">activity-390.png</span></header>
                   <div class="xd-mbody">
-                    <div class="xd-phone"><div class="xd-phone-bar"></div><div class="xd-phone-h"></div><div class="xd-phone-code"></div><i></i><i></i><i class="is-short"></i></div>
+                    <div class="xd-phone">
+                      <div class="xd-ph-nav"><b>tidepool</b><span class="xd-ph-menu"><i></i><i></i></span></div>
+                      <p class="xd-ph-h">Activity</p>
+                      <p class="xd-ph-p">Recent project events, newest first.</p>
+                      <p class="xd-ph-code"><b>GET</b> /v1/activity</p>
+                      <p class="xd-ph-k">project</p>
+                      <p class="xd-ph-p">The project to list events for.</p>
+                      <p class="xd-ph-k">limit</p>
+                      <p class="xd-ph-p">Defaults to 20 events.</p>
+                    </div>
                   </div>
                   <footer class="xd-minfo">1 / 4 · 780×1688 · 182 KB · 40%</footer>
                 </div>
@@ -612,7 +626,7 @@
         </footer>
       </div>
     </section>
-    <!-- Visual expansion 05: closing. Reuses the app badge treatment with a release link. -->
+    <!-- Visual expansion 05: closing on the dark passage palette. Reuses the app badge treatment with a release link. -->
     <section class="xc" id="get" aria-labelledby="get-title">
       <div class="xc-spine" aria-hidden="true">
         <div class="xc-spine-start">Ecto 0.1.0</div>
@@ -621,31 +635,37 @@
       </div>
       <div class="xc-field">
         <div class="xc-inner">
-          <span class="x-badge">05</span>
-          <span class="x-badge-line" aria-hidden="true"></span>
-          <h2 id="get-title">Run your agents side by side.</h2>
-          <p class="x-lede">Ecto 0.1.0 is an early pre-alpha for macOS. Builds and release notes are on GitHub.</p>
-          <dl class="xc-facts">
-            <div><dt>Release</dt><dd>0.1.0</dd></div>
-            <div><dt>Platform</dt><dd>macOS</dd></div>
-            <div><dt>Status</dt><dd>Pre-alpha</dd></div>
-            <div><dt>Agents</dt><dd>Claude Code, Codex, opencode, pi and others</dd></div>
-          </dl>
-          <aside class="app-badge xc-badge" aria-label="Ecto 0.1.0 releases">
-            <span class="ab-tile"><img src="assets/ecto-icon-256.png" alt="Ecto app icon: a mint terminal face on a black tile" width="84" height="132" loading="lazy"></span>
-            <span class="ab-text">
-              <span class="ab-kicker">Native app</span>
-              <span class="ab-sub">for macOS · pre-alpha</span>
-              <span class="ab-name">Ecto 0.1.0</span>
-              <a class="ab-btn" href="https://github.com/interzone-group/ecto/releases" target="_blank" rel="noopener noreferrer">Releases on GitHub <i aria-hidden="true"></i></a>
-            </span>
-          </aside>
-          <a class="xc-top" href="#top">Back to the top</a>
+          <div class="xc-copy">
+            <span class="xc-mark"><span class="x-badge">05</span><span class="x-badge-line" aria-hidden="true"></span></span>
+            <h2 id="get-title">Run your agents side by side.</h2>
+            <p class="x-lede">Ecto 0.1.0 is an early pre-alpha for macOS. Builds and release notes are on GitHub.</p>
+          </div>
+          <div class="xc-release">
+            <aside class="app-badge xc-badge" aria-label="Ecto 0.1.0 releases">
+              <span class="ab-tile"><img src="assets/ecto-icon-256.png" alt="Ecto app icon: a mint terminal face on a black tile" width="84" height="132" loading="lazy"></span>
+              <span class="ab-text">
+                <span class="ab-kicker">Native app</span>
+                <span class="ab-sub">for macOS · pre-alpha</span>
+                <span class="ab-name">Ecto 0.1.0</span>
+                <a class="ab-btn" href="https://github.com/interzone-group/ecto-releases/releases" target="_blank" rel="noopener noreferrer">Releases on GitHub <i aria-hidden="true"></i></a>
+              </span>
+            </aside>
+            <dl class="xc-facts">
+              <div><dt>Release</dt><dd>0.1.0</dd></div>
+              <div><dt>Platform</dt><dd>macOS</dd></div>
+              <div><dt>Status</dt><dd>Pre-alpha</dd></div>
+              <div><dt>Agents</dt><dd>Claude Code, Codex, opencode, pi and others</dd></div>
+            </dl>
+          </div>
         </div>
-        <footer class="xc-foot" aria-hidden="true">
-          <span class="rule"></span>
-          <svg class="foot-mark"><use href="#ecto-face"/></svg>
-          <span class="rule"></span>
+        <footer class="xc-foot">
+          <span class="xc-foot-id"><svg class="foot-mark" aria-hidden="true"><use href="#ecto-face"/></svg>Ecto</span>
+          <nav class="xc-foot-nav" aria-label="Page sections">
+            <a href="#states">States</a>
+            <a href="#tools">Tools</a>
+            <a href="#work">Work</a>
+            <a href="#top">Back to the top</a>
+          </nav>
         </footer>
       </div>
     </section>
