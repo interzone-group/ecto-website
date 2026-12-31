@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5VKF48NX2Z"></script>
+  <script>
+    if (window.location.hostname === 'ecto.sh') {
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-5VKF48NX2Z');
+    } else {
+      console.log('Google Analytics disabled for this environment');
+    }
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ecto 0.1.1 Documentation — Getting Started, Shortcuts, CLI/MCP &amp; Config</title>
+  <meta name="description" content="Official documentation for Ecto 0.1.1: getting started, built-in features (editor, Git, PR panel, Usage, browser, media), keyboard shortcuts, CLI and MCP protocol v2, config.toml reference and troubleshooting.">
+  <link rel="canonical" href="https://ecto.sh/docs/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ecto">
+  <meta property="og:title" content="Ecto 0.1.1 Documentation">
+  <meta property="og:description" content="Getting started, features, shortcuts, CLI/MCP protocol v2, configuration and troubleshooting for Ecto 0.1.1.">
+  <meta property="og:url" content="https://ecto.sh/docs/">
+  <meta property="og:image" content="https://ecto.sh/assets/og-ecto-011.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ecto 0.1.1 Documentation">
+  <meta name="twitter:description" content="Getting started, features, keyboard shortcuts, CLI/MCP protocol v2, config.toml and troubleshooting for Ecto 0.1.1.">
+  <meta name="twitter:image" content="https://ecto.sh/assets/og-ecto-011.png">
+  <link rel="icon" type="image/png" href="../assets/ecto-icon-256.png">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../pages.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="ecto-face" viewBox="0 0 64 64">
+        <path d="M9 14.5a6.5 6.5 0 0 1 6.5-6.5h33a6.5 6.5 0 0 1 6.5 6.5V45c0 2.6-2 4-3.6 4-1.7 0-2.6 1.2-2.6 3.2v2.4c0 2.2-1.7 3.9-3.9 3.9s-3.9-1.7-3.9-3.9V51c0-1.5-1-2.4-2.4-2.4s-2.4.9-2.4 2.4v5.6c0 2.4-1.9 4.3-4.3 4.3s-4.3-1.9-4.3-4.3v-4.4c0-1.7-1-2.7-2.5-2.7s-2.5 1-2.5 2.7v.6c0 2-1.6 3.6-3.6 3.6S11 54.8 11 52.8V49.6C9.8 48.8 9 47.4 9 45.6Z" fill="var(--mark-fill, none)" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M9 17.5h46" stroke="currentColor" stroke-width="2.2"/>
+        <rect x="15" y="22" width="34" height="21" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/>
+        <rect x="20.5" y="27.5" width="3.6" height="10" fill="currentColor"/>
+        <rect x="27.5" y="35.5" width="7.5" height="2.2" fill="currentColor"/>
+        <path d="M38.5 28.5l5.5 4.2-5.5 4.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="miter"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="pg">
+    <aside class="pg-spine" aria-hidden="true">
+      <div class="pg-spine-start">Docs</div>
+      <div>Ecto 0.1.1</div>
+      <div class="pg-spine-end">Manual</div>
+    </aside>
+
+    <div class="pg-field">
+      <header class="topbar">
+        <div class="rule"></div>
+        <div class="ticks" aria-hidden="true"><span></span><span></span></div>
+        <div class="topbar-row">
+          <div class="topbar-brand"><span class="brand-dot" aria-hidden="true"></span><a href="../">ECTO 0.1.1</a><span class="topbar-mobile-extra">: <a href="../download/">Download</a> · <a href="../changelog/">Log</a></span></div>
+          <nav class="topbar-center" aria-label="Primary navigation">
+            <a href="../download/">Download</a>
+            <span class="topbar-sep" aria-hidden="true">·</span>
+            <a href="./" aria-current="page">Docs</a>
+            <span class="topbar-sep" aria-hidden="true">·</span>
+            <a href="../changelog/">Changelog</a>
+            <span class="topbar-sep" aria-hidden="true">·</span>
+            <a href="https://github.com/interzone-group/ecto-releases/issues" target="_blank" rel="noopener noreferrer">Feedback</a>
+          </nav>
+          <div></div>
+        </div>
+        <svg class="topbar-mark" aria-label="Ecto" role="img"><use href="#ecto-face"/></svg>
+      </header>
+
+      <section class="pg-hero" style="max-width:1220px;width:100%;margin-left:auto;margin-right:auto;" aria-labelledby="docs-title">
+        <p class="pg-kicker">Documentation · Release 0.1.1</p>
+        <h1 id="docs-title">Ecto Manual</h1>
+        <p class="pg-lede">Everything shipped in Ecto 0.1.1: installation, workspace panes, keyboard shortcuts, the <code>ecto</code> CLI and <code>ecto mcp</code> stdio server (protocol v2), live <code>config.toml</code> configuration and troubleshooting.</p>
+        <div class="pg-hero-actions">
+          <a class="pg-btn" href="../download/">Download 0.1.1</a>
+          <a class="pg-btn pg-btn-ghost" href="../changelog/">Changelog</a>
+          <a class="pg-btn pg-btn-ghost" href="https://github.com/interzone-group/ecto-releases/issues" target="_blank" rel="noopener noreferrer">Report an issue</a>
+        </div>
+      </section>
+
+      <main class="pg-shell">
+        <nav class="pg-toc" aria-label="Documentation sections">
+          <p class="pg-toc-title">On this page</p>
+          <ul>
+            <li><a href="#getting-started">01 · Getting started</a></li>
+            <li><a href="#features">02 · Features in 0.1.1</a></li>
+            <li><a href="#shortcuts">03 · Keyboard shortcuts</a></li>
+            <li><a href="#cli-mcp">04 · CLI &amp; MCP (v2)</a></li>
+            <li><a href="#configuration">05 · Configuration</a></li>
+            <li><a href="#troubleshooting">06 · Troubleshooting</a></li>
+          </ul>
+        </nav>
+
+        <div class="pg-content">
+          <!-- 01 Getting started -->
+          <section class="pg-section" id="getting-started" aria-labelledby="gs-title">
+            <div class="pg-sec-head">
+              <span class="pg-sec-num">01</span>
+              <h2 id="gs-title">Getting started</h2>
+            </div>
+            <p>Ecto is a native Rust + GPUI terminal built on <code>libghostty-vt</code> and <code>portable-pty</code>. It sits at 0.00% CPU when idle while keeping coding agents (Claude Code, Codex, opencode, pi, omp, agy) visible side by side.</p>
+            <ol>
+              <li><strong>Install Ecto 0.1.1:</strong> grab the package and matching <code>.sha256</code> file from the <a href="../download/">Download page</a> (macOS universal DMG is primary; Linux x86_64 <code>.deb</code>/<code>.tar.gz</code> and Windows x64 <code>.zip</code> are previews).</li>
+              <li><strong>Open a project &amp; split panes:</strong> launch Ecto, press <code>Cmd+D</code> (Linux/Windows: <code>Ctrl+Shift+D</code>) to split right or <code>Cmd+Shift+D</code> (<code>Ctrl+Alt+Shift+D</code>) to split down, and start your agents in separate panes.</li>
+              <li><strong>Install the <code>ecto</code> CLI on macOS:</strong> open the Command Palette (<code>Cmd+Shift+P</code>) and run <strong>Install ecto command</strong>. It symlinks the bundled CLI into the first writable of <code>/usr/local/bin</code>, <code>/opt/homebrew/bin</code> or <code>~/.local/bin</code> on your login shell’s <code>PATH</code>. On Linux, the <code>.deb</code> installs <code>ecto</code> on <code>PATH</code> automatically. On Windows, invoke <code>ecto.com</code> beside <code>ecto.exe</code>.</li>
+              <li><strong>Verify the runtime from any pane:</strong></li>
+            </ol>
+            <div class="pg-code-wrap">
+              <button type="button" class="pg-copy">Copy</button>
+              <pre class="pg-pre"><code>ecto --version
+ecto env --json
+ecto list</code></pre>
+            </div>
+            <p>Inside an Ecto pane, Ecto exports <code>ECTO_PANE_ID</code>, <code>ECTO_CLI</code> and <code>ECTO_BIN_DIR</code> automatically.</p>
+          </section>
+
+          <!-- 02 Features -->
+          <section class="pg-section" id="features" aria-labelledby="ft-title">
+            <div class="pg-sec-head">
+              <span class="pg-sec-num">02</span>
+              <h2 id="ft-title">Features shipped in 0.1.1</h2>
+            </div>
+            <div class="ft-grid">
+              <article class="ft-card">
+                <h3>Terminal, tabs &amp; workspaces</h3>
+                <p>Nested split panes, zoomed panes, named tab groups with colors, named workspaces, layout templates, broadcast input, animated tab-drag reordering, window footer bar, right-click menus and session restore (including scrollback and detected agent session resume).</p>
+              </article>
+              <article class="ft-card">
+                <h3>Agent state indicators</h3>
+                <p>Pane headers, tabs and sidebar rows report five states: <strong>working</strong>, <strong>waiting for input</strong>, <strong>needs attention</strong>, <strong>finished</strong> (unread finishes stay marked) and <strong>failed</strong>. Jump straight to the next pane that needs you from the palette.</p>
+              </article>
+              <article class="ft-card">
+                <h3>Live file tree</h3>
+                <p>Switch the sidebar between <strong>Tabs</strong> and <strong>Files</strong>: live filesystem watcher, git status badges, dimmed ignored files, keyboard navigation, fuzzy filter, New File/Folder, Rename, Move to Trash and drag onto editor or terminal panes. Expanded folders persist in the session.</p>
+              </article>
+              <article class="ft-card">
+                <h3>Editor &amp; Git tools</h3>
+                <p>Cmd-click <code>path:line:col</code> in terminal output, or use Quick Open (<code>Cmd+P</code>) and Search in Project (<code>Cmd+Alt+F</code>). Flat document tabs, preview tabs, breadcrumbs, bottom status bar with clickable language/indent/line-ending chips, git gutter bars against HEAD, peek/revert/stage hunks, Compare with HEAD (side-by-side &amp; unified), line blame, soft wrap, sticky scroll and rendered Markdown preview.</p>
+              </article>
+              <article class="ft-card">
+                <h3>Pull request panel</h3>
+                <p>Toggle with <code>Cmd+Shift+Alt+P</code> (or the footer icon). Reads the active tab’s branch PR through the <code>gh</code> CLI: checks, diffs, review threads (up to 100 threads / 30 comments per thread) and merge state. Send notes or questions to an agent pane with a <strong>Queued / Sent</strong> receipt.</p>
+              </article>
+              <article class="ft-card">
+                <h3>Usage window</h3>
+                <p>Toggle with <code>Cmd+Shift+Alt+U</code>. Displays limits used and tokens per model for <strong>Claude</strong>, <strong>Codex</strong> and <strong>OpenCode</strong> from each provider’s existing local sign-in. Polls only while the window is open.</p>
+              </article>
+              <article class="ft-card">
+                <h3>Browser pane</h3>
+                <p>Open via <strong>Open browser pane</strong> in the Command Palette. Shows loads immediately, displays the page title in tab and pane headers, restores URLs with the session and opens <code>target=_blank</code> / <code>window.open</code> links (<code>http</code>/<code>https</code>) in-pane. Primary on macOS; WebKitGTK and WebView2 previews on Linux and Windows.</p>
+              </article>
+              <article class="ft-card">
+                <h3>Media panel</h3>
+                <p>Toggle with <code>Cmd+Shift+Alt+M</code> or Cmd-click an image path. Docks on the right edge (one of Media or PR panel open at a time) with Single and Thumbnails views, zoom/pan, SVG support and multi-select Move to Trash while the terminal keeps focus.</p>
+              </article>
+            </div>
+            <div class="pg-note">
+              <strong>Planned (not in 0.1.1)</strong>
+              Autonomous agent control plane (delegation callbacks, approval inbox, Mission Map, per-agent git worktrees), per-project shared agent space and a built-in PDF viewer are planned for future releases.
+            </div>
+          </section>
+
+          <!-- 03 Shortcuts -->
+          <section class="pg-section" id="shortcuts" aria-labelledby="sc-title" data-tab-group>
+            <div class="pg-sec-head">
+              <span class="pg-sec-num">03</span>
+              <h2 id="sc-title">Keyboard shortcuts</h2>
+            </div>
+            <p>Defaults follow the host OS. On Linux and Windows, application shortcuts keep plain <code>Ctrl+C</code>, <code>Ctrl+D</code>, <code>Ctrl+Z</code> and <code>Ctrl+L</code> free for the terminal. Editor-scoped bindings apply only inside an editor pane so terminals keep Option+arrows and <code>Cmd+/</code>.</p>
+
+            <div class="pg-tabs" role="tablist" aria-label="Shortcut platform">
+              <button type="button" class="pg-tab" role="tab" data-tab="mac-keys" aria-selected="true">macOS defaults</button>
+              <button type="button" class="pg-tab" role="tab" data-tab="lin-keys" aria-selected="false">Linux &amp; Windows defaults</button>
+            </div>
+
+            <div class="pg-tab-panel" data-tab-panel="mac-keys">
+              <div class="pg-table-wrap">
+                <table class="pg-table">
+                  <thead><tr><th>Action</th><th>Shortcut</th><th>Config key (<code>[keymap]</code>)</th></tr></thead>
+                  <tbody>
+                    <tr><td>Command palette</td><td><code>Cmd+Shift+P</code></td><td><code>open-command-palette</code></td></tr>
+                    <tr><td>Settings</td><td><code>Cmd+,</code></td><td><code>open-settings</code></td></tr>
+                    <tr><td>New tab / Reopen closed tab</td><td><code>Cmd+T</code> / <code>Cmd+Shift+T</code></td><td><code>new-tab</code>, <code>reopen-closed-tab</code></td></tr>
+                    <tr><td>Split right / Split down</td><td><code>Cmd+D</code> / <code>Cmd+Shift+D</code></td><td><code>split-right</code>, <code>split-down</code></td></tr>
+                    <tr><td>Toggle zoom</td><td><code>Cmd+Shift+Enter</code></td><td><code>toggle-zoom</code></td></tr>
+                    <tr><td>Focus adjacent pane / Swap pane</td><td><code>Cmd+Shift+Arrows</code> / <code>Ctrl+Cmd+Shift+Arrows</code></td><td><code>focus-*</code>, <code>swap-*</code></td></tr>
+                    <tr><td>Previous / Next MRU pane</td><td><code>Cmd+[</code> / <code>Cmd+]</code></td><td><code>focus-mru-prev</code>, <code>focus-mru-next</code></td></tr>
+                    <tr><td>Close pane / Close editor tab</td><td><code>Cmd+W</code> (editor: closes doc tab)</td><td><code>close-pane</code>, <code>close-editor-tab</code></td></tr>
+                    <tr><td>Toggle sidebar</td><td><code>Cmd+B</code></td><td><code>toggle-sidebar</code></td></tr>
+                    <tr><td>Toggle Pull Request panel</td><td><code>Cmd+Shift+Alt+P</code></td><td><code>toggle-pull-request-panel</code></td></tr>
+                    <tr><td>Toggle Media panel</td><td><code>Cmd+Shift+Alt+M</code></td><td><code>toggle-media-panel</code></td></tr>
+                    <tr><td>Open Usage window</td><td><code>Cmd+Shift+Alt+U</code></td><td><code>open-usage</code></td></tr>
+                    <tr><td>Quick Open / Search in Project</td><td><code>Cmd+P</code> / <code>Cmd+Alt+F</code></td><td><code>quick-open-file</code>, <code>search-in-project</code></td></tr>
+                    <tr><td>Find / Find &amp; Replace / Go to Line</td><td><code>Cmd+F</code> / <code>Cmd+Shift+F</code> / <code>Cmd+Alt+G</code></td><td><code>open-find</code>, <code>open-replace</code>, <code>go-to-line</code></td></tr>
+                    <tr><td>Save / Save As / Save All</td><td><code>Cmd+S</code> / <code>Cmd+Shift+S</code> / <code>Cmd+Alt+S</code></td><td><code>save</code>, <code>save-as</code>, <code>save-all</code></td></tr>
+                    <tr><td>Toggle Markdown preview</td><td><code>Cmd+Shift+M</code></td><td><code>toggle-markdown-preview</code></td></tr>
+                    <tr><td>Editor: Comment / Soft wrap / Move lines</td><td><code>Cmd+/</code> / <code>Alt+Z</code> / <code>Alt+Up/Down</code></td><td><code>toggle-line-comment</code>, <code>toggle-soft-wrap</code>, <code>move-lines-*</code></td></tr>
+                    <tr><td>Editor: Next/Prev change / Compare HEAD / Blame</td><td><code>Alt+F5</code> / <code>Shift+Alt+F5</code> / <code>Cmd+Shift+Alt+D</code> / <code>Cmd+Shift+Alt+B</code></td><td><code>next-change</code>, <code>previous-change</code>, <code>compare-with-head</code>, <code>toggle-blame</code></td></tr>
+                    <tr><td>Browser: Focus URL / Reload (macOS)</td><td><code>Cmd+L</code> / <code>Cmd+R</code></td><td><code>spike-key-l</code>, <code>spike-key-r</code></td></tr>
+                    <tr><td>Copy mode / Clear scrollback</td><td><code>Cmd+Shift+C</code> / <code>Cmd+K</code></td><td><code>copy-mode</code>, <code>clear-scrollback</code></td></tr>
+                    <tr><td>Font size up / down / reset</td><td><code>Cmd+=</code> / <code>Cmd+-</code> / <code>Cmd+0</code></td><td><code>font-size-up</code>, <code>font-size-down</code>, <code>font-size-reset</code></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="pg-tab-panel" data-tab-panel="lin-keys" hidden>
+              <div class="pg-table-wrap">
+                <table class="pg-table">
+                  <thead><tr><th>Action</th><th>Shortcut</th><th>Config key (<code>[keymap]</code>)</th></tr></thead>
+                  <tbody>
+                    <tr><td>Command palette / Settings</td><td><code>Ctrl+Shift+P</code> / <code>Ctrl+,</code></td><td><code>open-command-palette</code>, <code>open-settings</code></td></tr>
+                    <tr><td>New tab / Close pane / Reopen tab</td><td><code>Ctrl+Shift+T</code> / <code>Ctrl+Shift+W</code> / <code>Ctrl+Alt+Shift+T</code></td><td><code>new-tab</code>, <code>close-pane</code>, <code>reopen-closed-tab</code></td></tr>
+                    <tr><td>Split right / Split down / Zoom</td><td><code>Ctrl+Shift+D</code> / <code>Ctrl+Alt+Shift+D</code> / <code>Ctrl+Shift+Enter</code></td><td><code>split-right</code>, <code>split-down</code>, <code>toggle-zoom</code></td></tr>
+                    <tr><td>Focus adjacent / Swap pane</td><td><code>Ctrl+Shift+Arrows</code> / <code>Ctrl+Alt+Shift+Arrows</code></td><td><code>focus-*</code>, <code>swap-*</code></td></tr>
+                    <tr><td>Select tab 1–9 / Next &amp; Prev tab</td><td><code>Alt+1</code>–<code>9</code> / <code>Ctrl+Tab</code>, <code>Ctrl+PageUp/Down</code></td><td><code>select-tab-*</code>, <code>next-tab</code>, <code>prev-tab</code></td></tr>
+                    <tr><td>Toggle sidebar / Full screen</td><td><code>Ctrl+Shift+B</code> / <code>F11</code></td><td><code>toggle-sidebar</code>, <code>toggle-fullscreen</code></td></tr>
+                    <tr><td>PR panel / Media panel / Usage</td><td><code>Ctrl+Shift+Alt+P</code> / <code>Ctrl+Shift+Alt+M</code> / <code>Ctrl+Shift+Alt+U</code></td><td><code>toggle-pull-request-panel</code>, <code>toggle-media-panel</code>, <code>open-usage</code></td></tr>
+                    <tr><td>Quick Open / Search in Project</td><td><code>Ctrl+Alt+P</code> / <code>Ctrl+Alt+S</code></td><td><code>quick-open-file</code>, <code>search-in-project</code></td></tr>
+                    <tr><td>Copy / Paste / Select all / Clear</td><td><code>Ctrl+Shift+C</code> / <code>Ctrl+Shift+V</code> / <code>Ctrl+Shift+A</code> / <code>Ctrl+Shift+K</code></td><td><code>copy-selection</code>, <code>paste-clipboard</code>, <code>select-all</code>, <code>clear-scrollback</code></td></tr>
+                    <tr><td>Editor: Save / Comment / Compare / Blame</td><td><code>Ctrl+S</code> / <code>Ctrl+/</code> / <code>Ctrl+Shift+Alt+H</code> / <code>Ctrl+Shift+Alt+B</code></td><td><code>save</code>, <code>toggle-line-comment</code>, <code>compare-with-head</code>, <code>toggle-blame</code></td></tr>
+                    <tr><td>Font size up / down / reset / Quit</td><td><code>Ctrl+=</code> / <code>Ctrl+-</code> / <code>Ctrl+0</code> / <code>Ctrl+Shift+Q</code></td><td><code>font-size-*</code>, <code>quit</code></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p><strong>No default shortcut:</strong> Toggle light/dark theme (<code>toggle-theme</code>), Open browser pane (<code>open-browser-pane-spike</code>), Go to next pane that needs you (<code>next-pane-needs-you</code>) and editor hunk peek/revert/stage are palette commands you can bind in <code>[keymap]</code>.</p>
+          </section>
+
+          <!-- 04 CLI & MCP -->
+          <section class="pg-section" id="cli-mcp" aria-labelledby="cli-title">
+            <div class="pg-sec-head">
+              <span class="pg-sec-num">04</span>
+              <h2 id="cli-title">CLI &amp; MCP (Protocol v2)</h2>
+            </div>
+            <p>The bundled <code>ecto</code> CLI and <code>ecto mcp</code> stdio server share one protocol schema (<strong>v2</strong>) over an owner-only local Unix socket (macOS/Linux) or owner-ACL named pipe (Windows). Running a CLI subcommand never opens a window. Pass <code>--json</code> to any subcommand for machine-readable output.</p>
+
+            <h3>Core commands</h3>
+            <div class="pg-table-wrap">
+              <table class="pg-table">
+                <thead><tr><th>Command</th><th>MCP tool</th><th>Purpose</th></tr></thead>
+                <tbody>
+                  <tr><td><code>ecto env</code></td><td>—</td><td>Caller pane, tab, group, neighbours, running app version &amp; CLI build (works offline).</td></tr>
+                  <tr><td><code>ecto describe</code></td><td><code>describe</code></td><td>Protocol version (<code>2</code>), features and method list.</td></tr>
+                  <tr><td><code>ecto identify [--agent-session &lt;id&gt;]</code></td><td>—</td><td>Verify caller pane via process ancestry or an explicit agent session id (discovery only).</td></tr>
+                  <tr><td><code>ecto list [--group &lt;name&gt;]</code></td><td><code>list</code></td><td>List panes in scope with program, CLI state (<code>idle</code>, <code>running</code>, <code>attention</code>, <code>waiting_input</code>, <code>done</code>, <code>failed</code>), visibility (<code>zoomed</code>/<code>hidden</code>), <code>state_change_seq</code> and detected agent session.</td></tr>
+                  <tr><td><code>ecto read &lt;target&gt; [--lines N] [--raw] [--history]</code></td><td><code>read</code></td><td>Read visible screen + scrollback (default 120, max 2000; redacted unless <code>--raw</code>; OSC 133 command records with <code>--history</code>).</td></tr>
+                  <tr><td><code>ecto split &lt;target&gt; [--dir right|down] [--cmd &lt;cmd&gt;]</code></td><td><code>split</code></td><td>Split a pane and optionally run a command in the new shell.</td></tr>
+                  <tr><td><code>ecto new-tab [--group G] [--cwd D] [--cmd C]</code></td><td><code>new_tab</code></td><td>Open a new tab in a group and directory.</td></tr>
+                  <tr><td><code>ecto focus &lt;target&gt;</code> / <code>ecto name &lt;target&gt; &lt;name&gt;</code></td><td><code>focus</code>, <code>name</code></td><td>Focus a pane (clears zoom if hidden) or set its display name.</td></tr>
+                  <tr><td><code>ecto prompt &lt;target&gt; &lt;text&gt; [--idempotency-key K]</code></td><td><code>prompt</code></td><td>Queue text + scheduled Return to the target’s PTY. Uses bracketed paste for Codex so multi-line prompts submit cleanly.</td></tr>
+                  <tr><td><code>ecto paste &lt;target&gt; [--file &lt;path&gt;] [--idempotency-key K]</code></td><td><code>paste</code></td><td>Queue stdin or file contents in the pane’s paste mode, then Return.</td></tr>
+                  <tr><td><code>ecto send-key &lt;target&gt; &lt;key&gt;... [--idempotency-key K]</code></td><td><code>send_key</code></td><td>Send named keys (<code>enter</code>, <code>tab</code>, <code>escape</code>, <code>c-c</code>, arrows…) or literal text. <code>c-c</code>/<code>escape</code> cancels queued input.</td></tr>
+                  <tr><td><code>ecto diagnostics [--out &lt;file&gt;]</code></td><td>—</td><td>Emit a redacted diagnostics bundle (logs, crashes, config problems, state).</td></tr>
+                  <tr><td><code>ecto debug state|check|actions|mode [on|off]</code></td><td>—</td><td>Inspect live model counts, invariant checks, recent actions or toggle debug mode.</td></tr>
+                  <tr><td><code>ecto --skill</code></td><td>—</td><td>Print the bundled <code>ecto-runtime</code> agent skill instructions.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Queued vs submitted receipts</h3>
+            <p>In 0.1.1, <code>prompt</code> and <code>paste</code> write through a per-pane PTY queue and answer immediately once admitted:</p>
+            <div class="pg-code-wrap">
+              <button type="button" class="pg-copy">Copy</button>
+              <pre class="pg-pre"><code>$ ecto prompt codex "run the migration tests"
+queued state_change_seq=7
+
+$ ecto prompt codex "run the migration tests" --idempotency-key mig-1 --json
+{
+  "queued": true,
+  "submitted": false,
+  "state_change_seq": 7,
+  "state_source": "osc7501"
+}</code></pre>
+            </div>
+            <p><code>queued: true</code> with <code>submitted: false</code> confirms admission only — not that the target agent started or finished a turn. Use <code>ecto read &lt;target&gt;</code> (or check the pane’s <code>log_path</code>) to verify what the agent did. Reuse the same <code>--idempotency-key</code> within 5 minutes to retry safely without duplicate delivery.</p>
+
+            <h3>Running the MCP server</h3>
+            <p><code>ecto mcp</code> serves newline-delimited JSON-RPC 2.0 over stdio exposing 10 tools: <code>describe</code>, <code>list</code>, <code>read</code>, <code>split</code>, <code>new_tab</code>, <code>focus</code>, <code>name</code>, <code>prompt</code>, <code>paste</code> and <code>send_key</code>. Point any MCP client at the bundled binary:</p>
+            <div class="pg-code-wrap">
+              <button type="button" class="pg-copy">Copy</button>
+              <pre class="pg-pre"><code>{
+  "mcpServers": {
+    "ecto": {
+      "command": "/Applications/Ecto.app/Contents/MacOS/ecto",
+      "args": ["mcp"]
+    }
+  }
+}</code></pre>
+            </div>
+            <p><strong>Targets:</strong> direction (<code>up</code>, <code>down</code>, <code>left</code>, <code>right</code>, <code>next</code> — requires process-verified caller), pane name, program name, <code>group/name</code> or numeric pane ID from <code>ecto list</code>. <strong>Exit codes:</strong> <code>0</code> ok, <code>1</code> runtime or remote error, <code>2</code> local CLI argument error.</p>
+          </section>
+
+          <!-- 05 Configuration -->
+          <section class="pg-section" id="configuration" aria-labelledby="cfg-title">
+            <div class="pg-sec-head">
+              <span class="pg-sec-num">05</span>
+              <h2 id="cfg-title">Configuration</h2>
+            </div>
+            <p>One TOML file (schema <code>version = 1</code>): <code>$XDG_CONFIG_HOME/ecto/config.toml</code> (default <code>~/.config/ecto/config.toml</code> on macOS/Linux; <code>%APPDATA%\ecto\config.toml</code> on Windows; override via <code>ECTO_CONFIG</code>). Saved changes hot-reload within 500 ms with atomic 0600 writes and no restart. Settings (<code>Cmd+,</code> / <code>Ctrl+,</code>) edits the same file while preserving comments and unknown keys.</p>
+            <div class="pg-code-wrap">
+              <button type="button" class="pg-copy">Copy</button>
+              <pre class="pg-pre"><code>version = 1
+
+[font]
+family = "JetBrains Mono"
+size = 13.0
+ligatures = false
+
+[theme]
+# A built-in such as ecto-dark or ecto-light
+# Or an imported Ghostty / .itermcolors theme in ~/.config/ecto/themes
+name = "ecto-dark"
+light = "ecto-light"
+dark = "ecto-dark"
+
+[editor]
+# "follow" uses the app theme, or an imported Zed / VS Code theme in ~/.config/ecto/editor-themes
+theme = "follow"
+indent-guides = true
+active-line = true
+soft-wrap = false
+sticky-scroll = true
+blame = false
+tab-width = "auto"
+
+[window]
+sidebar-width = 220.0
+media-panel-width = 420.0
+pr-panel-width = 480.0
+restore-session = true
+
+[media]
+open-in-ecto = true
+
+[scrollback]
+limit-bytes = 10485760
+
+[keymap]
+next-pane-needs-you = ["cmd-shift-j"]
+toggle-theme = ["cmd-alt-t"]</code></pre>
+            </div>
+            <h3 id="wallpaper">Set a workspace wallpaper</h3>
+            <p>Open the Command Palette and choose <strong>Set tab background image…</strong> to pick a PNG, JPEG or WebP for the active tab. In Settings, raise <strong>Wallpaper tint opacity</strong> to make text easier to read, or lower it to show more of the image.</p>
+            <p>For a default wallpaper across tabs, add these values to the <code>[appearance]</code> section of your config. Replace the path with your own image. <code>cover-chrome</code> extends it behind the tab bar and sidebar.</p>
+            <div class="pg-code-wrap">
+              <button type="button" class="pg-copy">Copy</button>
+              <pre class="pg-pre"><code>[appearance]
+background-image = "~/Pictures/ghost-line.png"
+background-image-fit = "cover"
+cover-chrome = true
+background-tint-opacity = 0.45</code></pre>
+            </div>
+            <p>Never store secrets in <code>config.toml</code>: keys containing <code>token</code>, <code>secret</code>, <code>password</code> or <code>api-key</code> are flagged on load. Run <strong>Show config problems</strong> in the Command Palette if a key is ignored or clamped.</p>
+          </section>
+
+          <!-- 06 Troubleshooting -->
+          <section class="pg-section" id="troubleshooting" aria-labelledby="ts-title">
+            <div class="pg-sec-head">
+              <span class="pg-sec-num">06</span>
+              <h2 id="ts-title">Troubleshooting</h2>
+            </div>
+            <div class="pg-table-wrap">
+              <table class="pg-table">
+                <thead><tr><th>Symptom</th><th>Cause &amp; fix</th></tr></thead>
+                <tbody>
+                  <tr><td>macOS blocks opening <code>Ecto.app</code></td><td>0.1.1 is ad-hoc signed and not notarized. Control-click <code>Ecto.app</code> → Open, or allow it in System Settings → Privacy &amp; Security.</td></tr>
+                  <tr><td><code>ecto: command not found</code> on macOS</td><td>Open the Command Palette (<code>Cmd+Shift+P</code>) and run <strong>Install ecto command</strong>, or run <code>/Applications/Ecto.app/Contents/MacOS/ecto</code> directly.</td></tr>
+                  <tr><td>Agent daemon sees <code>runtime_gone</code> or wrong pane</td><td>Shared agent daemons may not inherit <code>ECTO_CLI</code> or <code>ECTO_STATE_DIR</code>. Invoke the CLI bundled with the running app, pass <code>ECTO_STATE_DIR</code> matching its socket directory, and verify with <code>ecto identify --agent-session &lt;id&gt; --json</code>.</td></tr>
+                  <tr><td>Pull request panel is empty</td><td>Ensure GitHub’s <code>gh</code> CLI is installed and authenticated (<code>gh auth status</code>) and the tab’s working directory is on a branch with an open PR.</td></tr>
+                  <tr><td>Usage window shows no data for a provider</td><td>Usage reads existing local sign-ins for Claude, Codex and OpenCode and polls only while the Usage window is open. Sign in with that agent’s CLI first.</td></tr>
+                  <tr><td>Linux file dialogs do not open / Ubuntu 22.04 fish</td><td>Install <code>xdg-desktop-portal</code> and a backend (e.g. <code>xdg-desktop-portal-gtk</code>). Prompt integration does not load on Ubuntu 22.04’s fish 3.3.1 (bash and zsh work; fish 3.4+ works).</td></tr>
+                  <tr><td>Windows CLI returns immediately with no output</td><td><code>ecto.exe</code> is a GUI-subsystem binary. Always invoke <code>ecto.com</code> from the same directory for CLI and MCP commands.</td></tr>
+                  <tr><td>Collecting a bug report</td><td>Run <code>ecto diagnostics --out report.txt</code> (or <strong>Copy Diagnostics</strong> from the palette) and attach the redacted output to a <a href="https://github.com/interzone-group/ecto-releases/issues" target="_blank" rel="noopener noreferrer">GitHub issue</a>.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <div class="pg-foot-wrap">
+        <footer class="pg-foot">
+          <span class="pg-foot-id"><svg class="foot-mark" aria-hidden="true"><use href="#ecto-face"/></svg>Ecto 0.1.1</span>
+          <nav class="pg-foot-nav" aria-label="Footer navigation">
+            <a href="../">Home</a>
+            <a href="../download/">Download</a>
+            <a href="./">Docs</a>
+            <a href="../changelog/">Changelog</a>
+            <a href="https://github.com/interzone-group/ecto-releases/issues" target="_blank" rel="noopener noreferrer">Feedback &amp; bugs</a>
+            <a href="https://github.com/interzone-group/ecto-releases/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
+          </nav>
+        </footer>
+      </div>
+    </div>
+  </div>
+  <script src="../pages.js"></script>
+</body>
+</html>

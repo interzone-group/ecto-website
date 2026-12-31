@@ -30,15 +30,15 @@
       focus: "editor",
       open: "editor",
       label: "editor",
-      caption: "Cmd-click src/styles/empty-state.css:18:3 in claude’s output. The file opens in an editor split beside it, caret at line 18, column 3. The ● marks unsaved edits.",
-      gain: "Check a change where the agent made it.",
+      caption: "Cmd-click src/styles/empty-state.css:18:3 in claude’s output. The file opens beside it with git gutter bars against HEAD and clickable language, indent and line-ending chips in the status bar.",
+      gain: "Check and edit a change where the agent made it.",
     },
     3: {
       tool: "Browser",
       focus: "browser",
       open: "browser",
       label: "browser pane",
-      caption: "A browser pane, opened from the command palette, shows the local page beside the terminals with back, forward, reload and a URL bar. A first cut, on macOS only.",
+      caption: "Open a browser pane from the command palette. The page title shows in the header, the URL persists across session restore, and target=_blank links stay in the pane. macOS primary; Linux and Windows previews.",
       gain: "See the result without switching apps.",
     },
     4: {
@@ -46,7 +46,7 @@
       focus: "claude",
       open: null,
       label: "claude (terminal)",
-      caption: "Cmd-click the saved screenshot and it opens in the media panel on the right edge. The terminal keeps focus, so the blue outline stays on claude.",
+      caption: "Cmd-click the saved screenshot (or press Cmd+Shift+Alt+M) to inspect PNG, JPEG, WebP or SVG files on the right edge. The terminal keeps focus, so the blue outline stays on claude.",
       gain: "Review a capture while the agent keeps working.",
     },
     5: {
@@ -54,8 +54,8 @@
       focus: "zsh",
       open: "zsh",
       label: "zsh",
-      caption: "Scripted illustration. ecto list prints each pane and its state. ecto prompt codex types the request and presses Return; codex starts the tests.",
-      gain: "Script the moves you make by hand.",
+      caption: "Scripted illustration. ecto prompt queues input to the pane’s PTY and returns immediately with queued state_change_seq=7 (JSON: queued: true, submitted: false) — confirming admission, not turn completion. Read the pane to verify.",
+      gain: "Script agent handoffs with honest admission receipts.",
     },
   };
 

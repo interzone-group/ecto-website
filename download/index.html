@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5VKF48NX2Z"></script>
+  <script>
+    if (window.location.hostname === 'ecto.sh') {
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-5VKF48NX2Z');
+    } else {
+      console.log('Google Analytics disabled for this environment');
+    }
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Download Ecto 0.1.1 — macOS, Linux &amp; Windows packages</title>
+  <meta name="description" content="Download Ecto 0.1.1 pre-alpha packages and SHA-256 checksums for macOS universal, Linux x86_64 (.deb and .tar.gz) and Windows x64, with install and verification instructions.">
+  <link rel="canonical" href="https://ecto.sh/download/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ecto">
+  <meta property="og:title" content="Download Ecto 0.1.1 — macOS, Linux &amp; Windows">
+  <meta property="og:description" content="Exact GitHub v0.1.1 packages, SHA-256 checksums, install instructions and preview limitations for macOS universal, Linux x86_64 and Windows x64.">
+  <meta property="og:url" content="https://ecto.sh/download/">
+  <meta property="og:image" content="https://ecto.sh/assets/og-ecto-011.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Download Ecto 0.1.1">
+  <meta name="twitter:description" content="Download and verify Ecto 0.1.1 packages for macOS, Linux x86_64 and Windows x64.">
+  <meta name="twitter:image" content="https://ecto.sh/assets/og-ecto-011.png">
+  <link rel="icon" type="image/png" href="../assets/ecto-icon-256.png">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../pages.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="ecto-face" viewBox="0 0 64 64">
+        <path d="M9 14.5a6.5 6.5 0 0 1 6.5-6.5h33a6.5 6.5 0 0 1 6.5 6.5V45c0 2.6-2 4-3.6 4-1.7 0-2.6 1.2-2.6 3.2v2.4c0 2.2-1.7 3.9-3.9 3.9s-3.9-1.7-3.9-3.9V51c0-1.5-1-2.4-2.4-2.4s-2.4.9-2.4 2.4v5.6c0 2.4-1.9 4.3-4.3 4.3s-4.3-1.9-4.3-4.3v-4.4c0-1.7-1-2.7-2.5-2.7s-2.5 1-2.5 2.7v.6c0 2-1.6 3.6-3.6 3.6S11 54.8 11 52.8V49.6C9.8 48.8 9 47.4 9 45.6Z" fill="var(--mark-fill, none)" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M9 17.5h46" stroke="currentColor" stroke-width="2.2"/>
+        <rect x="15" y="22" width="34" height="21" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/>
+        <rect x="20.5" y="27.5" width="3.6" height="10" fill="currentColor"/>
+        <rect x="27.5" y="35.5" width="7.5" height="2.2" fill="currentColor"/>
+        <path d="M38.5 28.5l5.5 4.2-5.5 4.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="miter"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="pg">
+    <aside class="pg-spine" aria-hidden="true">
+      <div class="pg-spine-start">Download</div>
+      <div>Release 0.1.1</div>
+      <div class="pg-spine-end">SHA-256</div>
+    </aside>
+
+    <div class="pg-field">
+      <header class="topbar">
+        <div class="rule"></div>
+        <div class="ticks" aria-hidden="true"><span></span><span></span></div>
+        <div class="topbar-row">
+          <div class="topbar-brand"><span class="brand-dot" aria-hidden="true"></span><a href="../">ECTO 0.1.1</a><span class="topbar-mobile-extra">: <a href="../docs/">Docs</a> · <a href="../changelog/">Log</a></span></div>
+          <nav class="topbar-center" aria-label="Primary navigation">
+            <a href="./" aria-current="page">Download</a>
+            <span class="topbar-sep" aria-hidden="true">·</span>
+            <a href="../docs/">Docs</a>
+            <span class="topbar-sep" aria-hidden="true">·</span>
+            <a href="../changelog/">Changelog</a>
+            <span class="topbar-sep" aria-hidden="true">·</span>
+            <a href="https://github.com/interzone-group/ecto-releases/issues" target="_blank" rel="noopener noreferrer">Feedback</a>
+          </nav>
+          <div></div>
+        </div>
+        <svg class="topbar-mark" aria-label="Ecto" role="img"><use href="#ecto-face"/></svg>
+      </header>
+
+      <main class="pg-shell-single">
+        <section class="pg-hero" aria-labelledby="dl-title">
+          <p class="pg-kicker">Release v0.1.1 · Free pre-alpha</p>
+          <h1 id="dl-title">Download Ecto 0.1.1</h1>
+          <p class="pg-lede">macOS universal is the primary platform. Linux x86_64 and Windows x64 ship as pre-alpha previews. Download each package alongside its matching <code>.sha256</code> file from <a href="https://github.com/interzone-group/ecto-releases/releases/tag/v0.1.1" target="_blank" rel="noopener noreferrer">GitHub Releases</a>.</p>
+          <div class="pg-hero-actions">
+            <a class="pg-btn" href="https://github.com/interzone-group/ecto-releases/releases/download/v0.1.1/Ecto-0.1.1.dmg">Download for macOS (Universal DMG)</a>
+            <a class="pg-btn pg-btn-ghost" href="https://github.com/interzone-group/ecto-releases/releases/tag/v0.1.1" target="_blank" rel="noopener noreferrer">View v0.1.1 on GitHub</a>
+            <a class="pg-btn pg-btn-ghost" href="../docs/">Read the docs</a>
+          </div>
+        </section>
+
+        <div class="pg-content">
+          <section class="pg-section" id="packages" aria-labelledby="packages-title">
+            <div class="pg-sec-head">
+              <span class="pg-sec-num">01</span>
+              <h2 id="packages-title">Release packages &amp; SHA-256 files</h2>
+            </div>
+            <p>All binaries in this release are built from the <code>v0.1.1</code> tag and report <code>ecto 0.1.1</code> with that commit. Checksums detect damaged or mismatched downloads; they are not an independent code-signing certificate.</p>
+
+            <div class="dl-grid">
+              <article class="dl-card">
+                <div class="dl-card-head">
+                  <h3>macOS Universal</h3>
+                  <span class="dl-tag dl-tag-primary">Primary</span>
+                </div>
+                <p class="dl-meta">Apple silicon (arm64) &amp; Intel (x86_64) · <code>Ecto-0.1.1.dmg</code></p>
+                <p class="dl-hash"><strong>SHA-256:</strong> e42093448329bc389bdd1502e12187e20254514a5fe250eda2941b8587aa4603</p>
+                <div class="dl-links">
+                  <a class="pg-btn" href="https://github.com/interzone-group/ecto-releases/releases/download/v0.1.1/Ecto-0.1.1.dmg">Ecto-0.1.1.dmg</a>
+                  <a class="pg-btn pg-btn-ghost" href="https://github.com/interzone-group/ecto-releases/releases/download/v0.1.1/Ecto-0.1.1.dmg.sha256">.sha256</a>
+                </div>
+              </article>
+
+              <article class="dl-card">
+                <div class="dl-card-head">
+                  <h3>Linux Debian / Ubuntu</h3>
+                  <span class="dl-tag dl-tag-preview">Preview</span>
+                </div>
+                <p class="dl-meta">Ubuntu 22.04 / 24.04 amd64 · <code>ecto_0.1.1-1_amd64.deb</code></p>
+                <p class="dl-hash"><strong>SHA-256:</strong> 3be6fa5a9b0073aa86c1ad98bce54efae82a175546588abdd276a356494ce91b</p>
+                <div class="dl-links">
+                  <a class="pg-btn" href="https://github.com/interzone-group/ecto-releases/releases/download/v0.1.1/ecto_0.1.1-1_amd64.deb">ecto_0.1.1-1_amd64.deb</a>
+                  <a class="pg-btn pg-btn-ghost" href="https://github.com/interzone-group/ecto-releases/releases/download/v0.1.1/ecto_0.1.1-1_amd64.deb.sha256">.sha256</a>
+                </div>
+              </article>
+
+              <article class="dl-card">
+                <div class="dl-card-head">
+                  <h3>Linux Portable Tarball</h3>
+                  <span class="dl-tag dl-tag-preview">Preview</span>
+                </div>
+                <p class="dl-meta">Linux x86_64, glibc 2.35+ · <code>ecto-0.1.1-linux-x86_64.tar.gz</code></p>
+                <p class="dl-hash"><strong>SHA-256:</strong> 700b0e33cbcb5813502ef02ad545666ec03cdddb19cda0a1eee60dade73ee988</p>
+                <div class="dl-links">
+                  <a class="pg-btn" href="https://github.com/interzone-group/ecto-releases/releases/download/v0.1.1/ecto-0.1.1-linux-x86_64.tar.gz">ecto-0.1.1-linux-x86_64.tar.gz</a>
+                  <a class="pg-btn pg-btn-ghost" href="https://github.com/interzone-group/ecto-releases/releases/download/v0.1.1/ecto-0.1.1-linux-x86_64.tar.gz.sha256">.sha256</a>
+                </div>
+              </article>
+
+              <article class="dl-card">
+                <div class="dl-card-head">
+                  <h3>Windows x64 Portable</h3>
+                  <span class="dl-tag dl-tag-preview">Preview</span>
+                </div>
+                <p class="dl-meta">Windows 10 1809+ (64-bit) · <code>Ecto-0.1.1-windows-x64.zip</code></p>
+                <p class="dl-hash"><strong>SHA-256:</strong> 6a92cd15e804cd0595a63266c207a95a67bc176914a24823382b518bfa3131d5</p>
+                <div class="dl-links">
+                  <a class="pg-btn" href="https://github.com/interzone-group/ecto-releases/releases/download/v0.1.1/Ecto-0.1.1-windows-x64.zip">Ecto-0.1.1-windows-x64.zip</a>
+                  <a class="pg-btn pg-btn-ghost" href="https://github.com/interzone-group/ecto-releases/releases/download/v0.1.1/Ecto-0.1.1-windows-x64.zip.sha256">.sha256</a>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="pg-section" id="verify" aria-labelledby="verify-title" data-tab-group>
+            <div class="pg-sec-head">
+              <span class="pg-sec-num">02</span>
+              <h2 id="verify-title">Install &amp; verify instructions</h2>
+            </div>
+            <p>Choose your platform below to verify the SHA-256 checksum and install Ecto 0.1.1.</p>
+
+            <div class="pg-tabs" role="tablist" aria-label="Operating system install guides">
+              <button type="button" class="pg-tab" role="tab" data-tab="macos" aria-selected="true">macOS (.dmg)</button>
+              <button type="button" class="pg-tab" role="tab" data-tab="deb" aria-selected="false">Linux (.deb)</button>
+              <button type="button" class="pg-tab" role="tab" data-tab="tar" aria-selected="false">Linux (.tar.gz)</button>
+              <button type="button" class="pg-tab" role="tab" data-tab="windows" aria-selected="false">Windows (.zip)</button>
+            </div>
+
+            <div class="pg-tab-panel" data-tab-panel="macos">
+              <ol>
+                <li>Download <code>Ecto-0.1.1.dmg</code> and <code>Ecto-0.1.1.dmg.sha256</code> into the same folder.</li>
+                <li>Verify the checksum, then mount the DMG and drag <code>Ecto.app</code> to <code>/Applications</code>:</li>
+              </ol>
+              <div class="pg-code-wrap">
+                <button type="button" class="pg-copy">Copy</button>
+                <pre class="pg-pre"><code>shasum -a 256 -c Ecto-0.1.1.dmg.sha256
+open Ecto-0.1.1.dmg</code></pre>
+              </div>
+              <ol start="3">
+                <li><strong>Optional CLI on PATH:</strong> inside Ecto, open the Command Palette (<code>Cmd+Shift+P</code>) and run <strong>Install ecto command</strong>. It symlinks <code>Ecto.app/Contents/MacOS/ecto</code> into the first writable of <code>/usr/local/bin</code>, <code>/opt/homebrew/bin</code> or <code>~/.local/bin</code> already on your login shell’s <code>PATH</code> (or prints the exact <code>ln -s</code> command if none is writable).</li>
+                <li>Confirm the CLI version:</li>
+              </ol>
+              <div class="pg-code-wrap">
+                <button type="button" class="pg-copy">Copy</button>
+                <pre class="pg-pre"><code>/Applications/Ecto.app/Contents/MacOS/ecto --version</code></pre>
+              </div>
+              <div class="pg-note pg-note-warn">
+                <strong>Gatekeeper / ad-hoc signing note</strong>
+                macOS pre-alpha builds are ad-hoc signed and not notarized. On first launch macOS may require explicit approval (Control-click <code>Ecto.app</code> → Open, or System Settings → Privacy &amp; Security → Open Anyway).
+              </div>
+            </div>
+
+            <div class="pg-tab-panel" data-tab-panel="deb" hidden>
+              <ol>
+                <li>Download <code>ecto_0.1.1-1_amd64.deb</code> and <code>ecto_0.1.1-1_amd64.deb.sha256</code> on Ubuntu 22.04 or 24.04 (amd64).</li>
+                <li>Verify the checksum and install with <code>apt</code> (which resolves required system libraries and installs <code>ecto</code> onto <code>PATH</code> plus a desktop menu entry):</li>
+              </ol>
+              <div class="pg-code-wrap">
+                <button type="button" class="pg-copy">Copy</button>
+                <pre class="pg-pre"><code>sha256sum --check ecto_0.1.1-1_amd64.deb.sha256
+sudo apt install ./ecto_0.1.1-1_amd64.deb
+ecto --version</code></pre>
+              </div>
+              <p>Upgrading or removing the package (<code>sudo apt remove ecto</code>) preserves your configuration under <code>~/.config/ecto</code> and your saved sessions. On minimal desktops, install <code>xdg-desktop-portal</code> and a chooser backend (such as <code>xdg-desktop-portal-gtk</code>) for native file dialogs.</p>
+            </div>
+
+            <div class="pg-tab-panel" data-tab-panel="tar" hidden>
+              <ol>
+                <li>Requires 64-bit x86 Linux with glibc 2.35+ and a Wayland or X11 session with graphics drivers (GL/EGL/Vulkan/Mesa).</li>
+                <li>Verify the checksum, unpack, and keep <code>bin/</code> and <code>share/</code> together (<code>share/ecto/shell-integration</code> holds the bash, zsh and fish integration scripts):</li>
+              </ol>
+              <div class="pg-code-wrap">
+                <button type="button" class="pg-copy">Copy</button>
+                <pre class="pg-pre"><code>sha256sum --check ecto-0.1.1-linux-x86_64.tar.gz.sha256
+tar -xzf ecto-0.1.1-linux-x86_64.tar.gz
+cd ecto-0.1.1-linux-x86_64
+./bin/ecto --version
+./bin/ecto</code></pre>
+              </div>
+            </div>
+
+            <div class="pg-tab-panel" data-tab-panel="windows" hidden>
+              <ol>
+                <li>Requires 64-bit Windows 10 1809 or newer. Download <code>Ecto-0.1.1-windows-x64.zip</code> and <code>Ecto-0.1.1-windows-x64.zip.sha256</code>.</li>
+                <li>Verify the SHA-256 hash in PowerShell and extract the portable archive:</li>
+              </ol>
+              <div class="pg-code-wrap">
+                <button type="button" class="pg-copy">Copy</button>
+                <pre class="pg-pre"><code>$expected = (Get-Content .\Ecto-0.1.1-windows-x64.zip.sha256).Split()[0].ToLower()
+$actual = (Get-FileHash .\Ecto-0.1.1-windows-x64.zip -Algorithm SHA256).Hash.ToLower()
+if ($actual -eq $expected) { "OK" } else { throw "Checksum mismatch: $actual" }
+Expand-Archive .\Ecto-0.1.1-windows-x64.zip -DestinationPath .\Ecto-0.1.1</code></pre>
+              </div>
+              <ol start="3">
+                <li>Run <code>.\Ecto-0.1.1\ecto.exe</code> to open the GUI app. Use <code>.\Ecto-0.1.1\ecto.com</code> (the console front end) for CLI commands so PowerShell/cmd waits and receives output and exit codes:</li>
+              </ol>
+              <div class="pg-code-wrap">
+                <button type="button" class="pg-copy">Copy</button>
+                <pre class="pg-pre"><code>.\Ecto-0.1.1\ecto.com --version
+.\Ecto-0.1.1\ecto.com env --json</code></pre>
+              </div>
+              <div class="pg-note pg-note-warn">
+                <strong>Unsigned portable ZIP</strong>
+                The Windows preview package is an unsigned portable ZIP; Windows SmartScreen may ask you to confirm before running <code>ecto.exe</code>.
+              </div>
+            </div>
+          </section>
+
+          <section class="pg-section" id="limitations" aria-labelledby="limits-title">
+            <div class="pg-sec-head">
+              <span class="pg-sec-num">03</span>
+              <h2 id="limits-title">Preview status &amp; known limits in 0.1.1</h2>
+            </div>
+            <ul>
+              <li><strong>Pre-alpha status:</strong> config schema, session format and the control protocol may still change between releases. Control protocol remains at <strong>v2</strong> (0.1.0 clients stay compatible).</li>
+              <li><strong>Signing:</strong> macOS builds are ad-hoc signed and not notarized; Windows builds are an unsigned portable ZIP.</li>
+              <li><strong>Linux &amp; Windows previews:</strong> both build and pass the test suite, but Linux Wayland/X11 and Windows GUI packages still need native desktop acceptance per release. On Windows, native cwd, argv and agent-session inspection remain incomplete.</li>
+              <li><strong>macOS-only artwork &amp; shortcuts:</strong> built-in paintings, the empty media panel’s resting ghost, browser failure paintings and <code>Cmd+R</code> browser reload are macOS-only. Empty media panel on Linux/Windows shows plain text.</li>
+              <li><strong>Browser pane on Linux &amp; Windows:</strong> uses system WebKitGTK or WebView2 and is a preview not yet hand-checked for 0.1.1.</li>
+              <li><strong>Pull request panel:</strong> requires the GitHub <code>gh</code> CLI installed and signed in. Loads up to 100 review threads and 30 comments per thread and reports when more remain on GitHub.</li>
+              <li><strong>Usage window:</strong> polls provider usage only while the Usage window is open; there is no footer meter in 0.1.1.</li>
+              <li><strong>Large repo caps:</strong> Quick Open lists up to 20,000 files and Search in Project searches up to 100,000 files; both tell you when files were omitted.</li>
+              <li><strong>Unbound by default:</strong> Toggle light/dark theme, Open browser pane and editor hunk peek/revert/stage have no default keystroke (available in the Command Palette or bindable in <code>[keymap]</code>).</li>
+            </ul>
+          </section>
+
+          <section class="pg-section pg-section-dark" id="feedback" aria-labelledby="feedback-title">
+            <div class="pg-sec-head">
+              <span class="pg-sec-num">04</span>
+              <h2 id="feedback-title">Feedback, bug reports &amp; prior releases</h2>
+            </div>
+            <p>Hit a crash, rendering bug or platform quirk? Run <code>ecto diagnostics --out ecto-report.txt</code> (or <strong>Copy Diagnostics</strong> in the Command Palette) for a redacted report, then open an issue on the public release tracker.</p>
+            <div class="pg-hero-actions">
+              <a class="pg-btn" style="background:#a9e8c8;color:#0b2a1b;border-color:#a9e8c8;" href="https://github.com/interzone-group/ecto-releases/issues" target="_blank" rel="noopener noreferrer">Report a bug or share feedback</a>
+              <a class="pg-btn pg-btn-ghost" style="color:#e6f7ee;border-color:#a9e8c8;" href="../changelog/">See 0.1.1 &amp; prior release history</a>
+              <a class="pg-btn pg-btn-ghost" style="color:#e6f7ee;border-color:#a9e8c8;" href="https://github.com/interzone-group/ecto-releases/releases" target="_blank" rel="noopener noreferrer">All GitHub Releases</a>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <div class="pg-foot-wrap">
+        <footer class="pg-foot">
+          <span class="pg-foot-id"><svg class="foot-mark" aria-hidden="true"><use href="#ecto-face"/></svg>Ecto 0.1.1</span>
+          <nav class="pg-foot-nav" aria-label="Footer navigation">
+            <a href="../">Home</a>
+            <a href="./">Download</a>
+            <a href="../docs/">Docs</a>
+            <a href="../changelog/">Changelog</a>
+            <a href="https://github.com/interzone-group/ecto-releases/issues" target="_blank" rel="noopener noreferrer">Feedback &amp; bugs</a>
+            <a href="https://github.com/interzone-group/ecto-releases/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
+          </nav>
+        </footer>
+      </div>
+    </div>
+  </div>
+  <script src="../pages.js"></script>
+</body>
+</html>

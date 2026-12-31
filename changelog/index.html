@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5VKF48NX2Z"></script>
+  <script>
+    if (window.location.hostname === 'ecto.sh') {
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-5VKF48NX2Z');
+    } else {
+      console.log('Google Analytics disabled for this environment');
+    }
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ecto Changelog — Release 0.1.1 and Prior History</title>
+  <meta name="description" content="Release history for Ecto Terminal: 0.1.1 (PR panel, Usage window, editor Git gutter &amp; diff, new built-in themes, queued PTY input, macOS Touch Bar freeze fix) plus 0.1.0, 0.0.11 and earlier pre-alpha releases.">
+  <link rel="canonical" href="https://ecto.sh/changelog/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ecto">
+  <meta property="og:title" content="Ecto Changelog — 0.1.1 and Prior Releases">
+  <meta property="og:description" content="What shipped in Ecto 0.1.1, 0.1.0, 0.0.11 and earlier pre-alpha builds.">
+  <meta property="og:url" content="https://ecto.sh/changelog/">
+  <meta property="og:image" content="https://ecto.sh/assets/og-ecto-011.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ecto Changelog — 0.1.1">
+  <meta name="twitter:description" content="Full release notes for Ecto 0.1.1 and prior release history.">
+  <meta name="twitter:image" content="https://ecto.sh/assets/og-ecto-011.png">
+  <link rel="icon" type="image/png" href="../assets/ecto-icon-256.png">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../pages.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="ecto-face" viewBox="0 0 64 64">
+        <path d="M9 14.5a6.5 6.5 0 0 1 6.5-6.5h33a6.5 6.5 0 0 1 6.5 6.5V45c0 2.6-2 4-3.6 4-1.7 0-2.6 1.2-2.6 3.2v2.4c0 2.2-1.7 3.9-3.9 3.9s-3.9-1.7-3.9-3.9V51c0-1.5-1-2.4-2.4-2.4s-2.4.9-2.4 2.4v5.6c0 2.4-1.9 4.3-4.3 4.3s-4.3-1.9-4.3-4.3v-4.4c0-1.7-1-2.7-2.5-2.7s-2.5 1-2.5 2.7v.6c0 2-1.6 3.6-3.6 3.6S11 54.8 11 52.8V49.6C9.8 48.8 9 47.4 9 45.6Z" fill="var(--mark-fill, none)" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M9 17.5h46" stroke="currentColor" stroke-width="2.2"/>
+        <rect x="15" y="22" width="34" height="21" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/>
+        <rect x="20.5" y="27.5" width="3.6" height="10" fill="currentColor"/>
+        <rect x="27.5" y="35.5" width="7.5" height="2.2" fill="currentColor"/>
+        <path d="M38.5 28.5l5.5 4.2-5.5 4.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="miter"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="pg">
+    <aside class="pg-spine" aria-hidden="true">
+      <div class="pg-spine-start">Changelog</div>
+      <div>0.1.1 → 0.0.5</div>
+      <div class="pg-spine-end">History</div>
+    </aside>
+
+    <div class="pg-field">
+      <header class="topbar">
+        <div class="rule"></div>
+        <div class="ticks" aria-hidden="true"><span></span><span></span></div>
+        <div class="topbar-row">
+          <div class="topbar-brand"><span class="brand-dot" aria-hidden="true"></span><a href="../">ECTO 0.1.1</a><span class="topbar-mobile-extra">: <a href="../download/">Download</a> · <a href="../docs/">Docs</a></span></div>
+          <nav class="topbar-center" aria-label="Primary navigation">
+            <a href="../download/">Download</a>
+            <span class="topbar-sep" aria-hidden="true">·</span>
+            <a href="../docs/">Docs</a>
+            <span class="topbar-sep" aria-hidden="true">·</span>
+            <a href="./" aria-current="page">Changelog</a>
+            <span class="topbar-sep" aria-hidden="true">·</span>
+            <a href="https://github.com/interzone-group/ecto-releases/issues" target="_blank" rel="noopener noreferrer">Feedback</a>
+          </nav>
+          <div></div>
+        </div>
+        <svg class="topbar-mark" aria-label="Ecto" role="img"><use href="#ecto-face"/></svg>
+      </header>
+
+      <main class="pg-shell-single">
+        <section class="pg-hero" aria-labelledby="cl-title">
+          <p class="pg-kicker">Release History · Pre-alpha</p>
+          <h1 id="cl-title">Ecto Changelog</h1>
+          <p class="pg-lede">Every shipped milestone from <strong>0.1.1</strong> back through the early macOS pre-alpha builds. Binaries and checksums for 0.0.11, 0.1.0 and 0.1.1 are published on <a href="https://github.com/interzone-group/ecto-releases/releases" target="_blank" rel="noopener noreferrer">interzone-group/ecto-releases</a>.</p>
+          <div class="pg-hero-actions">
+            <a class="pg-btn" href="../download/">Download 0.1.1</a>
+            <a class="pg-btn pg-btn-ghost" href="https://github.com/interzone-group/ecto-releases/releases/tag/v0.1.1" target="_blank" rel="noopener noreferrer">v0.1.1 on GitHub</a>
+          </div>
+        </section>
+
+        <div class="pg-content">
+          <!-- 0.1.1 -->
+          <section class="pg-section" id="v0.1.1" aria-labelledby="v011-title">
+            <div class="pg-sec-head">
+              <span class="pg-sec-num">0.1.1</span>
+              <h2 id="v011-title">Ecto 0.1.1 — PR panel, Usage window, Editor Git &amp; queued PTY input</h2>
+            </div>
+            <div class="cl-meta">
+              <span>Published 2026-12-30 · Current release</span>
+              <span>·</span>
+              <span>15 workspace crates (new: <code>ecto_pr</code>, <code>ecto_usage</code>, <code>ecto_art</code>)</span>
+              <span>·</span>
+              <a href="https://github.com/interzone-group/ecto-releases/releases/tag/v0.1.1" target="_blank" rel="noopener noreferrer">GitHub tag v0.1.1</a>
+              <span>·</span>
+              <a href="../download/">Packages &amp; SHA-256</a>
+            </div>
+            <ul>
+              <li><strong>macOS window-close freeze fixed:</strong> backported the AccessKit teardown fix (AccessKit #823 / #835) so closing a second window or Settings on a Touch Bar Mac no longer stalls rendering.</li>
+              <li><strong>Editor &amp; Git:</strong> bottom status bar with clickable language, indent and line-ending chips; flat document tabs and preview tabs; breadcrumbs; two extra built-in themes; live <code>[editor]</code> settings; git gutter bars &amp; overview ruler against HEAD; peek, revert or stage hunks; next/previous change; Compare with HEAD (side-by-side and unified); line blame; soft wrap, sticky scroll, toggle line comment, move/duplicate lines; Search in Project (<code>Cmd+Alt+F</code>) with Reveal in File Tree; editor-scoped keymap; reopening a closed tab restores its editor panes; resilient external-change watcher and editing fixes (BOM, column &gt;4000, soft-wrap delete panic, Save As from read-only).</li>
+              <li><strong>Live file tree:</strong> git status and dimmed ignored entries, keyboard navigation, fuzzy filter, New File/Folder, Rename, Move to Trash, drag onto editor and terminal panes, and session-persisted sidebar view &amp; expanded folders.</li>
+              <li><strong>Pull request panel (<code>Cmd+Shift+Alt+P</code>):</strong> branch PR via <code>gh</code> CLI with checks, diff, review threads and merge state; send notes/questions to an agent pane with a <strong>Queued / Sent</strong> receipt; width persisted in <code>window.pr-panel-width</code>.</li>
+              <li><strong>Usage window (<code>Cmd+Shift+Alt+U</code>):</strong> limits used and tokens per model for Claude, Codex and OpenCode from existing local sign-ins; polls only while open.</li>
+              <li><strong>Browser pane:</strong> immediate load indicator, page title in tab and pane headers, URL saved in session, <code>target=_blank</code> and <code>window.open</code> links (<code>http</code>/<code>https</code>) stay in-pane, and macOS failure paintings.</li>
+              <li><strong>Media panel (<code>Cmd+Shift+Alt+M</code>):</strong> SVG support, multi-select thumbnails with Move to Trash, and a 0%-CPU resting ghost on empty macOS panels.</li>
+              <li><strong>Themes &amp; workspace polish:</strong> three-lane theme tokens (UI, editor, terminal) with live preview &amp; swatches in Settings; window footer bar, right-click menus, animated tab drag, themed scrollbars, tooltips, Reduce Motion support, and Settings toggles for session restore, open images in Ecto and scrollback size.</li>
+              <li><strong>Terminal &amp; control plane (protocol v2):</strong> queued PTY input so multi-line <code>ecto prompt</code> to Codex submits cleanly; explicit admission receipts (<code>queued: true, submitted: false</code>); hardened dropped-path quoting, 0600 pasted images and config writes, and macOS <code>FD_CLOEXEC</code> hardening.</li>
+              <li><strong>Linux &amp; Windows:</strong> suite builds and passes on both; <code>Ctrl+V</code> pastes in find fields and prompts; blocked ConPTY writes cancel cleanly when a pane closes.</li>
+            </ul>
+          </section>
+
+          <!-- 0.1.0 -->
+          <section class="pg-section" id="v0.1.0" aria-labelledby="v010-title">
+            <div class="pg-sec-head">
+              <span class="pg-sec-num">0.1.0</span>
+              <h2 id="v010-title">Ecto 0.1.0 — Built-in editor, media panel, browser pane &amp; file tree</h2>
+            </div>
+            <div class="cl-meta">
+              <span>Published 2026-12-11</span>
+              <span>·</span>
+              <span>12 workspace crates</span>
+              <span>·</span>
+              <a href="https://github.com/interzone-group/ecto-releases/releases/tag/v0.1.0" target="_blank" rel="noopener noreferrer">GitHub tag v0.1.0</a>
+            </div>
+            <ul>
+              <li><strong>Text editor (<code>ecto_editor</code>):</strong> document tabs inside editor panes, syntax highlighting, find &amp; replace, <code>path:line:col</code> caret placement, Quick Open, Go to Line, live Markdown preview, draft recovery and Zed/VS Code theme import.</li>
+              <li><strong>Media panel (<code>ecto_media</code>):</strong> right-docked Single and Thumbnails viewer for clicked image paths while keeping terminal focus.</li>
+              <li><strong>Browser pane (<code>ecto_browser</code>):</strong> first-cut macOS <code>WKWebView</code> leaf with back, forward, reload and URL bar.</li>
+              <li><strong>Sidebar file tree:</strong> initial <code>Files</code> view beside <code>Tabs</code> rooted at the focused pane’s working directory.</li>
+              <li><strong>Terminal &amp; agents:</strong> rounded box-drawing cell sprites, bundled SQLite OpenCode session detection, improved fish 3.x/4.x shell integration, Windows <code>ecto.com</code> console frontend and 8 MiB main thread stack.</li>
+            </ul>
+          </section>
+
+          <!-- 0.0.11 -->
+          <section class="pg-section" id="v0.0.11" aria-labelledby="v0011-title">
+            <div class="pg-sec-head">
+              <span class="pg-sec-num">0.0.11</span>
+              <h2 id="v0011-title">Ecto 0.0.11 — libghostty-vt 1.0.0, agent states &amp; per-tab font size</h2>
+            </div>
+            <div class="cl-meta">
+              <span>Published 2026-11-15</span>
+              <span>·</span>
+              <span>9 workspace crates</span>
+              <span>·</span>
+              <a href="https://github.com/interzone-group/ecto-releases/releases/tag/v0.0.11" target="_blank" rel="noopener noreferrer">GitHub tag v0.0.11</a>
+            </div>
+            <ul>
+              <li>Upgraded terminal core to statically linked <strong>libghostty-vt 1.0.0</strong> (<code>vt-1.0.0</code>).</li>
+              <li>Added static agent state indicators across pane headers, tabs and sidebar (working, waiting, attention, finished, failed) plus unread finish tracking and next-pane navigation.</li>
+              <li>Made font size per tab with session persistence and added the macOS <strong>Install ecto command</strong> palette action.</li>
+            </ul>
+          </section>
+
+          <!-- Earlier pre-alpha milestones -->
+          <section class="pg-section" id="earlier" aria-labelledby="earlier-title">
+            <div class="pg-sec-head">
+              <span class="pg-sec-num">0.0.5–0.0.10</span>
+              <h2 id="earlier-title">Earlier pre-alpha milestones</h2>
+            </div>
+            <div class="pg-table-wrap">
+              <table class="pg-table">
+                <thead><tr><th>Version</th><th>Key additions</th></tr></thead>
+                <tbody>
+                  <tr><td><code>0.0.10</code></td><td>Added Linux x86_64 preview builds (glibc 2.35 tarball &amp; Debian package) and Windows x64 preview portable ZIP with owner-ACL named pipes for pane control.</td></tr>
+                  <tr><td><code>0.0.9</code></td><td>Runtime debugging commands (<code>ecto debug state|check|actions|mode</code>), Copy Diagnostics / <code>ecto diagnostics</code>, and improved first-launch defaults.</td></tr>
+                  <tr><td><code>0.0.8</code></td><td>Initial local pane control CLI and <code>ecto mcp</code> stdio server over owner-only local socket, plus foreground agent identification and session linking.</td></tr>
+                  <tr><td><code>0.0.7</code></td><td>Named workspaces inside one window, layout templates, broadcast typing, master-stack layout preset and agent session-resume restore.</td></tr>
+                  <tr><td><code>0.0.6</code></td><td>Raised pane/file-handle capacity, zoom-preserving pane navigation (<code>Cmd+Shift+Arrows</code>, <code>Cmd+Shift+Enter</code>), inactive pane dimming and sidebar transition polish.</td></tr>
+                  <tr><td><code>0.0.5</code></td><td>Multi-window macOS workspaces, native menu bar, tab groups, resizable sidebar, wallpaper tint/opacity, Finder drops, clipboard image paste and Ecto Drip app icon.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <div class="pg-foot-wrap">
+        <footer class="pg-foot">
+          <span class="pg-foot-id"><svg class="foot-mark" aria-hidden="true"><use href="#ecto-face"/></svg>Ecto 0.1.1</span>
+          <nav class="pg-foot-nav" aria-label="Footer navigation">
+            <a href="../">Home</a>
+            <a href="../download/">Download</a>
+            <a href="../docs/">Docs</a>
+            <a href="./">Changelog</a>
+            <a href="https://github.com/interzone-group/ecto-releases/issues" target="_blank" rel="noopener noreferrer">Feedback &amp; bugs</a>
+            <a href="https://github.com/interzone-group/ecto-releases/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
+          </nav>
+        </footer>
+      </div>
+    </div>
+  </div>
+  <script src="../pages.js"></script>
+</body>
+</html>

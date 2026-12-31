@@ -70,7 +70,7 @@
 
 .x-paths {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   width: 100%;
   margin: 4px 0 24px;
   padding: 0;
@@ -444,11 +444,61 @@
 .xt-editor { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr); }
 .xt-editor .xd-ed { border-left: 1px solid rgba(216, 216, 224, 0.12); }
 .xt-editor .xd-term .xd-body { display: flex; flex-direction: column; justify-content: flex-end; }
-.xd-code { flex: 1; padding: 8px 0 14px; font-family: var(--font-mono); font-size: 13.5px; line-height: 22px; }
-.xd-e { white-space: pre; overflow: hidden; }
-.xd-e.is-caret { background: rgba(216, 216, 224, 0.05); box-shadow: inset 2px 0 0 var(--mint); }
+.xd-ed-tabs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 30px;
+  padding: 0 8px;
+  background: var(--e-chrome);
+  border-bottom: 1px solid rgba(216, 216, 224, 0.09);
+  font-size: 12px;
+}
+.xd-ed-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 5px;
+  color: rgba(216, 216, 224, 0.6);
+  white-space: nowrap;
+}
+.xd-ed-tab.is-active { background: var(--e-bg); color: var(--e-fg); }
+.xd-ed-tab.is-preview { font-style: italic; }
+.xd-ed-crumb {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 10px;
+  border-bottom: 1px solid rgba(216, 216, 224, 0.07);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: rgba(216, 216, 224, 0.56);
+}
+.xd-ed-blame { color: rgba(122, 162, 247, 0.85); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.xd-code { flex: 1; padding: 8px 0 10px; font-family: var(--font-mono); font-size: 13px; line-height: 21px; }
+.xd-e { position: relative; white-space: pre; overflow: hidden; padding-left: 6px; }
+.xd-e.is-caret { background: rgba(216, 216, 224, 0.05); }
+.xd-e.is-git-add::before { content: ""; position: absolute; left: 0; top: 1px; bottom: 1px; width: 3px; background: var(--mint); }
+.xd-e.is-git-mod::before { content: ""; position: absolute; left: 0; top: 1px; bottom: 1px; width: 3px; background: #7aa2f7; }
 .xd-ln { display: inline-block; width: 3ch; margin-right: 1.5ch; text-align: right; color: #8b8b90; }   /* gutter palette[8] 666666 lifted for reading */
 .xd-caret { display: inline-block; width: 2px; height: 17px; margin-right: -2px; vertical-align: -3px; background: var(--e-fg); }
+.xd-ed-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 10px;
+  border-top: 1px solid rgba(216, 216, 224, 0.09);
+  background: var(--e-chrome);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: rgba(216, 216, 224, 0.72);
+}
+.xd-ed-chips { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.xd-ed-chip { padding: 1px 6px; border-radius: 4px; background: rgba(216, 216, 224, 0.08); }
 
 /* 2. Browser: the palette command, then the pane */
 .xt-browser { display: flex; flex-direction: column; }
@@ -620,6 +670,9 @@
 }
 
 @media (max-width: 900px) {
+  .x-paths { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .x-paths li:nth-child(3) { border-left: 0; }
+  .x-paths li:nth-child(n + 3) { border-top: 1px solid rgba(12, 74, 43, 0.3); }
   .xs .x-head { grid-template-columns: minmax(0, 1fr); padding: 52px 16px 0; }
   .xs .x-head .x-lede { grid-row: 3; grid-column: 1; max-width: 560px; margin: 18px 0 0; }
   .xt-intro { grid-template-columns: minmax(0, 1fr); padding: 52px 16px 0; }

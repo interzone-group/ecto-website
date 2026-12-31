@@ -363,14 +363,27 @@
 /* Editor pane: Follow Ecto surface (default_bg), gutter palette[8], caret = cursor */
 .wk-ebody {
   flex: 1;
-  padding: 6px 0 8px;
+  padding: 6px 0 6px;
   font-family: var(--font-mono);
   font-size: 11.5px;
   line-height: 17px;
   background: var(--l-bg);
   overflow: hidden;
 }
-.wk-e { position: relative; white-space: pre; overflow: hidden; }
+.wk-e { position: relative; white-space: pre; overflow: hidden; padding-left: 4px; }
+.wk-e.is-git-mod::before { content: ""; position: absolute; left: 0; top: 1px; bottom: 1px; width: 2.5px; background: var(--l-focus); }
+.wk-e.is-git-add::before { content: ""; position: absolute; left: 0; top: 1px; bottom: 1px; width: 2.5px; background: var(--l-mark-green); }
+.wk-estatus {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 8px;
+  border-top: 1px solid var(--l-divider);
+  background: var(--l-surface);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--l-chrome-muted);
+}
 .wk-ln { display: inline-block; width: 4ch; margin-right: 1.5ch; padding-right: 0.5ch; text-align: right; color: var(--l-gutter); }
 .wk-caret { display: inline-block; width: 1.5px; height: 15px; margin-right: -1.5px; vertical-align: -3px; background: var(--l-fg); visibility: hidden; }
 .work[data-step="2"] .wk-caret { visibility: visible; }
@@ -541,6 +554,7 @@
   /* Collapsed context panes: header only. work.js marks the step's tool .is-open. */
   .wk-pane:not(.is-open) > .wk-tbody,
   .wk-pane:not(.is-open) > .wk-ebody,
+  .wk-pane:not(.is-open) > .wk-estatus,
   .wk-pane:not(.is-open) > .wk-page { display: none !important; }
   .wk-term .wk-tbody { min-height: 0 !important; }
 
